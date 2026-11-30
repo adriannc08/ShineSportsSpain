@@ -2188,10 +2188,14 @@ const openF1RaceModal = (key) => {
 
 const updateF1Comparison = () => {
   if (state.sport !== 'f1' || !state.data) return;
+
   const modeSelect = document.querySelector('input[name="f1-compare-mode"]:checked');
   const mode = modeSelect ? modeSelect.value : 'drivers';
   const modeChanged = mode !== state.f1Compare.mode;
   state.f1Compare.mode = mode;
+
+  const drivers = state.data.drivers ?? [];
+  const constructors = [...new Set(drivers.map((d) => d.team).filter(Boolean))];
 
   const panel = document.querySelector('.f1-compare-panel');
   if (modeChanged && panel) {
@@ -2207,16 +2211,13 @@ const updateF1Comparison = () => {
   let a = aSelect.value;
   let b = bSelect.value;
 
-  if (mode === 'drivers') {
-    const drivers = state.data.drivers ?? [];
-    if (a === b) {
+  if (a === b) {
+    if (mode === 'drivers') {
       b = drivers.find((driver) => driver.driverId !== a)?.driverId ?? b;
-    }
-  } else {
-    const constructors = [...new Set(drivers.map((d) => d.team).filter(Boolean))];
-    if (a === b) {
+    } else {
       b = constructors.find((c) => c !== a) ?? b;
     }
+    bSelect.value = b;
   }
 
   state.f1Compare = { a, b, mode };
