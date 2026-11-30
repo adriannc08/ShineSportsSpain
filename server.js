@@ -23,7 +23,7 @@ import express from 'express';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOCAL_DB, SPORTS } from './api_connector.js';
+import { LOCAL_DB, SPORTS, SEASONS_BY_SPORT } from './api_connector.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const HISTORY_DIR = path.join(__dirname, 'data', 'history');
@@ -73,6 +73,10 @@ const buildAvailableSeasons = async () => {
   for (const [key, dataset] of Object.entries(LOCAL_DB)) {
     const [sport, season] = key.split(':');
     if (coverage[sport] && isDisplayableDataset(dataset)) coverage[sport].add(season);
+  }
+
+  if (coverage.f1) {
+    (SEASONS_BY_SPORT.f1 ?? []).forEach((season) => coverage.f1.add(season));
   }
 
   return Object.fromEntries(

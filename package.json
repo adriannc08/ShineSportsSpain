@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Dashboard interactivo de estadísticas históricas de la Liga EA Sports, Liga ACB y Liga ASOBAL.",
+  "description": "Dashboard interactivo de estadísticas históricas de la Liga EA Sports, Liga ACB, Liga ASOBAL y Fórmula 1.",
   "main": "server.js",
   "engines": {
     "node": ">=18.0.0"
@@ -16,6 +16,8 @@
     "laliga",
     "acb",
     "asobal",
+    "f1",
+    "formula-1",
     "sports",
     "dashboard",
     "express"

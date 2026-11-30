@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#05080f" />
   <meta
     name="description"
-    content="IberiaStats: dashboard interactivo de estadísticas históricas de la Liga EA Sports, Liga ACB y Liga ASOBAL."
+    content="IberiaStats: dashboard interactivo de estadísticas históricas de la Liga EA Sports, Liga ACB, Liga ASOBAL y Fórmula 1."
   />
-  <title>IberiaStats · Estadísticas de ligas españolas</title>
+  <title>IberiaStats · Estadísticas de ligas y Fórmula 1</title>
 
   <!-- Tailwind CSS vía CDN: no requiere build para esta demo autocontenida. -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -80,7 +80,7 @@
     <section id="welcome-view" class="flex min-h-screen flex-col">
       <header class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
         <a href="#" class="group flex items-center gap-3" data-action="home" aria-label="IberiaStats, inicio">
-          <span class="brand-mark">IS</span>
+          <img src="IberiaStats-logo.png" alt="" width="52" height="52" class="brand-logo">
           <span class="leading-none">
             <span class="font-display text-lg font-bold tracking-tight text-white">
               Iberia<span class="text-brand-400">Stats</span>
@@ -97,7 +97,7 @@
             Base de datos operativa
           </span>
           <span class="rounded-full border border-white/10 bg-ink-850/80 px-3.5 py-2 font-mono text-[11px] text-slate-400">
-            1993–2026 · 1983–2026
+            1950–2026 · Ligas y F1
           </span>
         </div>
       </header>
@@ -106,49 +106,51 @@
         <div class="max-w-2xl">
           <p class="reveal inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-400/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-300">
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-400"></span>
-            Inteligencia deportiva · España
+            Inteligencia deportiva · España e Internacional
           </p>
 
           <h1 class="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl xl:text-6xl" style="--reveal-delay: 70ms">
-            Toda la historia de las
-            <span class="gradient-text">ligas españolas</span>,
+            Toda la historia del
+            <span class="gradient-text">deporte</span>,
             en una consulta.
           </h1>
 
           <p class="reveal mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg" style="--reveal-delay: 140ms">
-            Explora clasificaciones, resultados, goleadores y métricas avanzadas de fútbol,
-            baloncesto y balonmano. Selecciona el deporte y la temporada para abrir el
-            dashboard.
+            Explora clasificaciones, resultados y métricas avanzadas de fútbol,
+            baloncesto, balonmano y Fórmula 1. Selecciona el deporte y la temporada
+            para abrir el dashboard.
           </p>
 
           <div class="reveal mt-8 flex flex-wrap gap-2.5" style="--reveal-delay: 210ms">
             <span class="sport-chip">⚽ Fútbol</span>
             <span class="sport-chip">🏀 Baloncesto</span>
             <span class="sport-chip">🤾 Balonmano</span>
+            <span class="sport-chip">🏎️ Fórmula 1</span>
             <span class="sport-chip sport-chip-muted">33 temporadas de fútbol</span>
             <span class="sport-chip sport-chip-muted">43 temporadas ACB</span>
             <span class="sport-chip sport-chip-muted">6 temporadas ASOBAL</span>
+            <span class="sport-chip sport-chip-muted">76 temporadas F1</span>
           </div>
 
           <div class="reveal mt-10 grid max-w-xl grid-cols-3 gap-3" style="--reveal-delay: 280ms">
             <div class="mini-stat">
-              <span class="mini-stat-value">3</span>
+              <span class="mini-stat-value">4</span>
               <span class="mini-stat-label">Deportes</span>
             </div>
             <div class="mini-stat">
-              <span class="mini-stat-value">82</span>
+              <span class="mini-stat-value">158</span>
               <span class="mini-stat-label">Temporadas</span>
             </div>
             <div class="mini-stat">
-              <span class="mini-stat-value">28.8k</span>
-              <span class="mini-stat-label">Partidos</span>
+              <span class="mini-stat-value">54.7k</span>
+              <span class="mini-stat-label">Resultados</span>
             </div>
           </div>
 
           <div class="reveal mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500" style="--reveal-delay: 340ms">
             <span class="flex items-center gap-2">
               <span class="h-1.5 w-1.5 rounded-full bg-brand-400"></span>
-              Archivo histórico 1983–2026
+              Archivo histórico 1950–2026
             </span>
             <span class="flex items-center gap-2">
               <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
@@ -201,6 +203,7 @@
                     <option value="futbol">⚽ Fútbol (Liga EA Sports - España)</option>
                     <option value="baloncesto">🏀 Baloncesto (Liga ACB - España)</option>
                     <option value="balonmano">🤾 Balonmano (Liga ASOBAL - España)</option>
+                    <option value="f1">🏎️ Fórmula 1 (Mundial - Internacional)</option>
                   </select>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="select-chevron" aria-hidden="true">
                     <path d="m6 9 6 6 6-6"></path>
@@ -268,7 +271,7 @@
 
       <footer class="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/[0.06] px-5 py-5 text-[11px] text-slate-600 sm:flex-row sm:px-8">
         <p>IberiaStats · Demo full-stack de estadísticas deportivas</p>
-        <p class="font-mono">Fútbol 1993–2026 · ACB 1983–2026 · ASOBAL 2020–2026</p>
+        <p class="font-mono">Fútbol 1993–2026 · ACB 1983–2026 · ASOBAL 2020–2026 · F1 1950–2025</p>
       </footer>
     </section>
 
@@ -278,7 +281,7 @@
     <section id="dashboard-view" class="hidden min-h-screen">
       <aside class="sidebar hidden lg:flex">
         <a href="#" class="flex items-center gap-3 px-1" data-action="home" aria-label="Volver al inicio">
-          <span class="brand-mark brand-mark-sm">IS</span>
+          <img src="IberiaStats-logo.png" alt="" width="42" height="42" class="brand-logo brand-logo-sm">
           <span class="leading-none">
             <span class="font-display text-base font-bold tracking-tight text-white">
               Iberia<span class="text-brand-400">Stats</span>
@@ -298,7 +301,7 @@
             </div>
           </div>
           <div class="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-3 text-[10px] text-slate-500">
-            <span>Fútbol · España</span>
+            <span id="sidebar-sport-context">Fútbol · España</span>
             <span id="sidebar-team-count" class="font-mono text-slate-400">20 equipos</span>
           </div>
         </div>
@@ -329,7 +332,7 @@
           <div class="flex items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
             <div class="flex min-w-0 items-center gap-3">
               <a href="#" class="lg:hidden" data-action="home" aria-label="Inicio">
-                <span class="brand-mark brand-mark-sm">IS</span>
+                <img src="IberiaStats-logo.png" alt="IberiaStats" width="42" height="42" class="brand-logo brand-logo-sm">
               </a>
               <div class="min-w-0">
                 <div class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">

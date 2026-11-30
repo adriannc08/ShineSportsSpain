@@ -1,0 +1,2319 @@
+{
+  "sports": {
+    "football": {
+      "league": "Liga EA Sports",
+      "seasons": {
+        "2022-23": {
+          "label": "2022-23",
+          "teams": [
+            {
+              "name": "Alavés",
+              "key": "alaves",
+              "logo": "assets/logos/logos/football/alaves.png",
+              "initials": "A",
+              "fallback": false
+            },
+            {
+              "name": "Almería",
+              "key": "almeria",
+              "logo": "assets/logos/logos/football/almeria.png",
+              "initials": "A",
+              "fallback": false
+            },
+            {
+              "name": "Athletic Club",
+              "key": "athletic-club",
+              "logo": "assets/logos/logos/football/athletic-club.png",
+              "initials": "A",
+              "fallback": false
+            },
+            {
+              "name": "Atlético Madrid",
+              "key": "atletico-madrid",
+              "logo": "assets/logos/logos/football/atletico-madrid.png",
+              "initials": "AM",
+              "fallback": false
+            },
+            {
+              "name": "Celta Vigo",
+              "key": "celta-vigo",
+              "logo": "assets/logos/logos/football/celta-vigo.png",
+              "initials": "CV",
+              "fallback": false
+            },
+            {
+              "name": "Cádiz",
+              "key": "cadiz",
+              "logo": "assets/logos/logos/football/cadiz.png",
+              "initials": "C",
+              "fallback": false
+            },
+            {
+              "name": "Elche",
+              "key": "elche",
+              "logo": "assets/logos/logos/football/elche.png",
+              "initials": "E",
+              "fallback": false
+            },
+            {
+              "name": "Espanyol",
+              "key": "espanyol",
+              "logo": "assets/logos/logos/football/espanyol.png",
+              "initials": "E",
+              "fallback": false
+            },
+            {
+              "name": "FC Barcelona",
+              "key": "fc-barcelona",
+              "logo": "assets/logos/logos/football/fc-barcelona.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Getafe",
+              "key": "getafe",
+              "logo": "assets/logos/logos/football/getafe.png",
+              "initials": "G",
+              "fallback": false
+            },
+            {
+              "name": "Girona",
+              "key": "girona",
+              "logo": "assets/logos/logos/football/girona.png",
+              "initials": "G",
+              "fallback": false
+            },
+            {
+              "name": "Granada",
+              "key": "granada",
+              "logo": "assets/logos/logos/football/granada.png",
+              "initials": "G",
+              "fallback": false
+            },
+            {
+              "name": "Las Palmas",
+              "key": "las-palmas",
+              "logo": "assets/logos/logos/football/las-palmas.png",
+              "initials": "P",
+              "fallback": false
+            },
+            {
+              "name": "Mallorca",
+              "key": "mallorca",
+              "logo": "assets/logos/logos/football/mallorca.png",
+              "initials": "M",
+              "fallback": false
+            },
+            {
+              "name": "Osasuna",
+              "key": "osasuna",
+              "logo": "assets/logos/logos/football/osasuna.png",
+              "initials": "O",
+              "fallback": false
+            },
+            {
+              "name": "Rayo Vallecano",
+              "key": "rayo-vallecano",
+              "logo": "assets/logos/logos/football/rayo-vallecano.png",
+              "initials": "RV",
+              "fallback": false
+            },
+            {
+              "name": "Real Betis",
+              "key": "real-betis",
+              "logo": "assets/logos/logos/football/real-betis.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Real Madrid",
+              "key": "real-madrid",
+              "logo": "assets/logos/logos/football/real-madrid.png",
+              "initials": "M",
+              "fallback": false
+            },
+            {
+              "name": "Real Sociedad",
+              "key": "real-sociedad",
+              "logo": "assets/logos/logos/football/real-sociedad.png",
+              "initials": "S",
+              "fallback": false
+            },
+            {
+              "name": "Sevilla",
+              "key": "sevilla",
+              "logo": "assets/logos/logos/football/sevilla.png",
+              "initials": "S",
+              "fallback": false
+            },
+            {
+              "name": "Valencia",
+              "key": "valencia",
+              "logo": "assets/logos/logos/football/valencia.png",
+              "initials": "V",
+              "fallback": false
+            },
+            {
+              "name": "Valladolid",
+              "key": "valladolid",
+              "logo": "assets/logos/logos/football/valladolid.png",
+              "initials": "V",
+              "fallback": false
+            },
+            {
+              "name": "Villarreal",
+              "key": "villarreal",
+              "logo": "assets/logos/logos/football/villarreal.png",
+              "initials": "V",
+              "fallback": false
+            }
+          ]
+        },
+        "2023-24": {
+          "label": "2023-24",
+          "teams": [
+            {
+              "name": "Alavés",
+              "key": "alaves",
+              "logo": "assets/logos/logos/football/alaves.png",
+              "initials": "A",
+              "fallback": false
+            },
+            {
+              "name": "Almería",
+              "key": "almeria",
+              "logo": "assets/logos/logos/football/almeria.png",
+              "initials": "A",
+              "fallback": false
+            },
+            {
+              "name": "Athletic Club",
+              "key": "athletic-club",
+              "logo": "assets/logos/logos/football/athletic-club.png",
+              "initials": "A",
+              "fallback": false
+            },
+            {
+              "name": "Atlético Madrid",
+              "key": "atletico-madrid",
+              "logo": "assets/logos/logos/football/atletico-madrid.png",
+              "initials": "AM",
+              "fallback": false
+            },
+            {
+              "name": "Celta Vigo",
+              "key": "celta-vigo",
+              "logo": "assets/logos/logos/football/celta-vigo.png",
+              "initials": "CV",
+              "fallback": false
+            },
+            {
+              "name": "Cádiz",
+              "key": "cadiz",
+              "logo": "assets/logos/logos/football/cadiz.png",
+              "initials": "C",
+              "fallback": false
+            },
+            {
+              "name": "Elche",
+              "key": "elche",
+              "logo": "assets/logos/logos/football/elche.png",
+              "initials": "E",
+              "fallback": false
+            },
+            {
+              "name": "Espanyol",
+              "key": "espanyol",
+              "logo": "assets/logos/logos/football/espanyol.png",
+              "initials": "E",
+              "fallback": false
+            },
+            {
+              "name": "FC Barcelona",
+              "key": "fc-barcelona",
+              "logo": "assets/logos/logos/football/fc-barcelona.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Getafe",
+              "key": "getafe",
+              "logo": "assets/logos/logos/football/getafe.png",
+              "initials": "G",
+              "fallback": false
+            },
+            {
+              "name": "Girona",
+              "key": "girona",
+              "logo": "assets/logos/logos/football/girona.png",
+              "initials": "G",
+              "fallback": false
+            },
+            {
+              "name": "Granada",
+              "key": "granada",
+              "logo": "assets/logos/logos/football/granada.png",
+              "initials": "G",
+              "fallback": false
+            },
+            {
+              "name": "Las Palmas",
+              "key": "las-palmas",
+              "logo": "assets/logos/logos/football/las-palmas.png",
+              "initials": "P",
+              "fallback": false
+            },
+            {
+              "name": "Mallorca",
+              "key": "mallorca",
+              "logo": "assets/logos/logos/football/mallorca.png",
+              "initials": "M",
+              "fallback": false
+            },
+            {
+              "name": "Osasuna",
+              "key": "osasuna",
+              "logo": "assets/logos/logos/football/osasuna.png",
+              "initials": "O",
+              "fallback": false
+            },
+            {
+              "name": "Rayo Vallecano",
+              "key": "rayo-vallecano",
+              "logo": "assets/logos/logos/football/rayo-vallecano.png",
+              "initials": "RV",
+              "fallback": false
+            },
+            {
+              "name": "Real Betis",
+              "key": "real-betis",
+              "logo": "assets/logos/logos/football/real-betis.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Real Madrid",
+              "key": "real-madrid",
+              "logo": "assets/logos/logos/football/real-madrid.png",
+              "initials": "M",
+              "fallback": false
+            },
+            {
+              "name": "Real Sociedad",
+              "key": "real-sociedad",
+              "logo": "assets/logos/logos/football/real-sociedad.png",
+              "initials": "S",
+              "fallback": false
+            },
+            {
+              "name": "Sevilla",
+              "key": "sevilla",
+              "logo": "assets/logos/logos/football/sevilla.png",
+              "initials": "S",
+              "fallback": false
+            },
+            {
+              "name": "Valencia",
+              "key": "valencia",
+              "logo": "assets/logos/logos/football/valencia.png",
+              "initials": "V",
+              "fallback": false
+            },
+            {
+              "name": "Valladolid",
+              "key": "valladolid",
+              "logo": "assets/logos/logos/football/valladolid.png",
+              "initials": "V",
+              "fallback": false
+            },
+            {
+              "name": "Villarreal",
+              "key": "villarreal",
+              "logo": "assets/logos/logos/football/villarreal.png",
+              "initials": "V",
+              "fallback": false
+            }
+          ]
+        }
+      }
+    },
+    "basketball": {
+      "league": "Liga ACB",
+      "seasons": {
+        "2022-23": {
+          "label": "2022-23",
+          "teams": [
+            {
+              "name": "Baskonia",
+              "key": "baskonia",
+              "logo": "assets/logos/logos/basketball/baskonia.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Baxi Manresa",
+              "key": "baxi-manresa",
+              "logo": "assets/logos/logos/basketball/baxi-manresa.png",
+              "initials": "BM",
+              "fallback": false
+            },
+            {
+              "name": "Bàsquet Girona",
+              "key": "basquet-girona",
+              "logo": "assets/logos/logos/basketball/basquet-girona.png",
+              "initials": "BG",
+              "fallback": false
+            },
+            {
+              "name": "Casademont Zaragoza",
+              "key": "casademont-zaragoza",
+              "logo": "assets/logos/logos/basketball/casademont-zaragoza.png",
+              "initials": "CZ",
+              "fallback": false
+            },
+            {
+              "name": "Covirán Granada",
+              "key": "coviran-granada",
+              "logo": "assets/logos/logos/basketball/coviran-granada.png",
+              "initials": "CG",
+              "fallback": false
+            },
+            {
+              "name": "FC Barcelona",
+              "key": "fc-barcelona",
+              "logo": "assets/logos/logos/football/fc-barcelona.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Fuenlabrada",
+              "key": "fuenlabrada",
+              "logo": "assets/logos/logos/basketball/fuenlabrada.png",
+              "initials": "F",
+              "fallback": false
+            },
+            {
+              "name": "Gran Canaria",
+              "key": "gran-canaria",
+              "logo": "assets/logos/logos/basketball/gran-canaria.png",
+              "initials": "GC",
+              "fallback": false
+            },
+            {
+              "name": "Joventut Badalona",
+              "key": "joventut-badalona",
+              "logo": "assets/logos/logos/basketball/joventut-badalona.png",
+              "initials": "JB",
+              "fallback": false
+            },
+            {
+              "name": "Lenovo Tenerife",
+              "key": "lenovo-tenerife",
+              "logo": "assets/logos/logos/basketball/lenovo-tenerife.png",
+              "initials": "LT",
+              "fallback": false
+            },
+            {
+              "name": "Monbus Obradoiro",
+              "key": "monbus-obradoiro",
+              "logo": "assets/logos/logos/basketball/monbus-obradoiro.png",
+              "initials": "MO",
+              "fallback": false
+            },
+            {
+              "name": "MoraBanc Andorra",
+              "key": "morabanc-andorra",
+              "logo": "assets/logos/logos/basketball/morabanc-andorra.png",
+              "initials": "MA",
+              "fallback": false
+            },
+            {
+              "name": "Real Betis Baloncesto",
+              "key": "real-betis-baloncesto",
+              "logo": "assets/logos/logos/basketball/real-betis-baloncesto.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Real Madrid",
+              "key": "real-madrid",
+              "logo": "assets/logos/logos/football/real-madrid.png",
+              "initials": "M",
+              "fallback": false
+            },
+            {
+              "name": "Río Breogán",
+              "key": "rio-breogan",
+              "logo": "assets/logos/logos/basketball/rio-breogan.png",
+              "initials": "RB",
+              "fallback": false
+            },
+            {
+              "name": "Surne Bilbao Basket",
+              "key": "surne-bilbao-basket",
+              "logo": "assets/logos/logos/basketball/surne-bilbao-basket.png",
+              "initials": "SB",
+              "fallback": false
+            },
+            {
+              "name": "UCAM Murcia",
+              "key": "ucam-murcia",
+              "logo": "assets/logos/logos/basketball/ucam-murcia.png",
+              "initials": "UM",
+              "fallback": false
+            },
+            {
+              "name": "Unicaja",
+              "key": "unicaja",
+              "logo": "assets/logos/logos/basketball/unicaja.png",
+              "initials": "U",
+              "fallback": false
+            },
+            {
+              "name": "Valencia Basket",
+              "key": "valencia-basket",
+              "logo": "assets/logos/logos/basketball/valencia-basket.png",
+              "initials": "V",
+              "fallback": false
+            },
+            {
+              "name": "Zunder Palencia",
+              "key": "zunder-palencia",
+              "logo": "assets/logos/logos/basketball/zunder-palencia.png",
+              "initials": "ZP",
+              "fallback": false
+            }
+          ]
+        },
+        "2023-24": {
+          "label": "2023-24",
+          "teams": [
+            {
+              "name": "Baskonia",
+              "key": "baskonia",
+              "logo": "assets/logos/logos/basketball/baskonia.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Baxi Manresa",
+              "key": "baxi-manresa",
+              "logo": "assets/logos/logos/basketball/baxi-manresa.png",
+              "initials": "BM",
+              "fallback": false
+            },
+            {
+              "name": "Bàsquet Girona",
+              "key": "basquet-girona",
+              "logo": "assets/logos/logos/basketball/basquet-girona.png",
+              "initials": "BG",
+              "fallback": false
+            },
+            {
+              "name": "Casademont Zaragoza",
+              "key": "casademont-zaragoza",
+              "logo": "assets/logos/logos/basketball/casademont-zaragoza.png",
+              "initials": "CZ",
+              "fallback": false
+            },
+            {
+              "name": "Covirán Granada",
+              "key": "coviran-granada",
+              "logo": "assets/logos/logos/basketball/coviran-granada.png",
+              "initials": "CG",
+              "fallback": false
+            },
+            {
+              "name": "FC Barcelona",
+              "key": "fc-barcelona",
+              "logo": "assets/logos/logos/football/fc-barcelona.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Fuenlabrada",
+              "key": "fuenlabrada",
+              "logo": "assets/logos/logos/basketball/fuenlabrada.png",
+              "initials": "F",
+              "fallback": false
+            },
+            {
+              "name": "Gran Canaria",
+              "key": "gran-canaria",
+              "logo": "assets/logos/logos/basketball/gran-canaria.png",
+              "initials": "GC",
+              "fallback": false
+            },
+            {
+              "name": "Joventut Badalona",
+              "key": "joventut-badalona",
+              "logo": "assets/logos/logos/basketball/joventut-badalona.png",
+              "initials": "JB",
+              "fallback": false
+            },
+            {
+              "name": "Lenovo Tenerife",
+              "key": "lenovo-tenerife",
+              "logo": "assets/logos/logos/basketball/lenovo-tenerife.png",
+              "initials": "LT",
+              "fallback": false
+            },
+            {
+              "name": "Monbus Obradoiro",
+              "key": "monbus-obradoiro",
+              "logo": "assets/logos/logos/basketball/monbus-obradoiro.png",
+              "initials": "MO",
+              "fallback": false
+            },
+            {
+              "name": "MoraBanc Andorra",
+              "key": "morabanc-andorra",
+              "logo": "assets/logos/logos/basketball/morabanc-andorra.png",
+              "initials": "MA",
+              "fallback": false
+            },
+            {
+              "name": "Real Betis Baloncesto",
+              "key": "real-betis-baloncesto",
+              "logo": "assets/logos/logos/basketball/real-betis-baloncesto.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Real Madrid",
+              "key": "real-madrid",
+              "logo": "assets/logos/logos/football/real-madrid.png",
+              "initials": "M",
+              "fallback": false
+            },
+            {
+              "name": "Río Breogán",
+              "key": "rio-breogan",
+              "logo": "assets/logos/logos/basketball/rio-breogan.png",
+              "initials": "RB",
+              "fallback": false
+            },
+            {
+              "name": "Surne Bilbao Basket",
+              "key": "surne-bilbao-basket",
+              "logo": "assets/logos/logos/basketball/surne-bilbao-basket.png",
+              "initials": "SB",
+              "fallback": false
+            },
+            {
+              "name": "UCAM Murcia",
+              "key": "ucam-murcia",
+              "logo": "assets/logos/logos/basketball/ucam-murcia.png",
+              "initials": "UM",
+              "fallback": false
+            },
+            {
+              "name": "Unicaja",
+              "key": "unicaja",
+              "logo": "assets/logos/logos/basketball/unicaja.png",
+              "initials": "U",
+              "fallback": false
+            },
+            {
+              "name": "Valencia Basket",
+              "key": "valencia-basket",
+              "logo": "assets/logos/logos/basketball/valencia-basket.png",
+              "initials": "V",
+              "fallback": false
+            },
+            {
+              "name": "Zunder Palencia",
+              "key": "zunder-palencia",
+              "logo": "assets/logos/logos/basketball/zunder-palencia.png",
+              "initials": "ZP",
+              "fallback": false
+            }
+          ]
+        }
+      }
+    },
+    "handball": {
+      "league": "Liga ASOBAL",
+      "seasons": {
+        "2022-23": {
+          "label": "2022-23",
+          "teams": [
+            {
+              "name": "Ademar León",
+              "key": "ademar-leon",
+              "logo": "assets/logos/logos/handball/ademar-leon.svg",
+              "initials": "AL",
+              "fallback": false
+            },
+            {
+              "name": "Atlético Valladolid",
+              "key": "atletico-valladolid",
+              "logo": "assets/logos/logos/handball/atletico-valladolid.svg",
+              "initials": "AV",
+              "fallback": false
+            },
+            {
+              "name": "BM Benidorm",
+              "key": "bm-benidorm",
+              "logo": "assets/logos/logos/handball/bm-benidorm.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "BM Cuenca",
+              "key": "bm-cuenca",
+              "logo": "assets/logos/logos/handball/bm-cuenca.svg",
+              "initials": "C",
+              "fallback": false
+            },
+            {
+              "name": "Bada Huesca",
+              "key": "bada-huesca",
+              "logo": "assets/logos/logos/handball/bada-huesca.png",
+              "initials": "BH",
+              "fallback": false
+            },
+            {
+              "name": "Bathco Torrelavega",
+              "key": "bathco-torrelavega",
+              "logo": "assets/logos/logos/handball/bathco-torrelavega.svg",
+              "initials": "BT",
+              "fallback": false
+            },
+            {
+              "name": "Bidasoa Irún",
+              "key": "bidasoa-irun",
+              "logo": "assets/logos/logos/handball/bidasoa-irun.svg",
+              "initials": "BI",
+              "fallback": false
+            },
+            {
+              "name": "Cangas",
+              "key": "cangas",
+              "logo": "assets/logos/logos/handball/cangas.svg",
+              "initials": "C",
+              "fallback": false
+            },
+            {
+              "name": "FC Barcelona",
+              "key": "fc-barcelona",
+              "logo": "assets/logos/logos/football/fc-barcelona.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Fraikin BM Granollers",
+              "key": "fraikin-bm-granollers",
+              "logo": "assets/logos/logos/handball/fraikin-bm-granollers.svg",
+              "initials": "FG",
+              "fallback": false
+            },
+            {
+              "name": "Frigoríficos Morrazo",
+              "key": "frigorificos-morrazo",
+              "logo": "assets/logos/logos/handball/frigorificos-morrazo.svg",
+              "initials": "FM",
+              "fallback": false
+            },
+            {
+              "name": "Guadalajara",
+              "key": "guadalajara",
+              "logo": "assets/logos/logos/handball/guadalajara.png",
+              "initials": "G",
+              "fallback": false
+            },
+            {
+              "name": "Helvetia Anaitasuna",
+              "key": "helvetia-anaitasuna",
+              "logo": "assets/logos/logos/handball/helvetia-anaitasuna.svg",
+              "initials": "HA",
+              "fallback": false
+            },
+            {
+              "name": "Logroño La Rioja",
+              "key": "logrono-la-rioja",
+              "logo": "assets/logos/logos/handball/logrono-la-rioja.svg",
+              "initials": "LR",
+              "fallback": false
+            },
+            {
+              "name": "Nava",
+              "key": "nava",
+              "logo": "assets/logos/logos/handball/nava.svg",
+              "initials": "N",
+              "fallback": false
+            },
+            {
+              "name": "Sinfín",
+              "key": "sinfin",
+              "logo": "assets/logos/logos/handball/sinfin.png",
+              "initials": "S",
+              "fallback": false
+            },
+            {
+              "name": "Ángel Ximénez Puente Genil",
+              "key": "angel-ximenez-puente-genil",
+              "logo": "assets/logos/logos/handball/angel-ximenez-puente-genil.svg",
+              "initials": "AX",
+              "fallback": false
+            }
+          ]
+        },
+        "2023-24": {
+          "label": "2023-24",
+          "teams": [
+            {
+              "name": "Ademar León",
+              "key": "ademar-leon",
+              "logo": "assets/logos/logos/handball/ademar-leon.svg",
+              "initials": "AL",
+              "fallback": false
+            },
+            {
+              "name": "Atlético Valladolid",
+              "key": "atletico-valladolid",
+              "logo": "assets/logos/logos/handball/atletico-valladolid.svg",
+              "initials": "AV",
+              "fallback": false
+            },
+            {
+              "name": "BM Benidorm",
+              "key": "bm-benidorm",
+              "logo": "assets/logos/logos/handball/bm-benidorm.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "BM Cuenca",
+              "key": "bm-cuenca",
+              "logo": "assets/logos/logos/handball/bm-cuenca.svg",
+              "initials": "C",
+              "fallback": false
+            },
+            {
+              "name": "Bada Huesca",
+              "key": "bada-huesca",
+              "logo": "assets/logos/logos/handball/bada-huesca.png",
+              "initials": "BH",
+              "fallback": false
+            },
+            {
+              "name": "Bathco Torrelavega",
+              "key": "bathco-torrelavega",
+              "logo": "assets/logos/logos/handball/bathco-torrelavega.svg",
+              "initials": "BT",
+              "fallback": false
+            },
+            {
+              "name": "Bidasoa Irún",
+              "key": "bidasoa-irun",
+              "logo": "assets/logos/logos/handball/bidasoa-irun.svg",
+              "initials": "BI",
+              "fallback": false
+            },
+            {
+              "name": "Cangas",
+              "key": "cangas",
+              "logo": "assets/logos/logos/handball/cangas.svg",
+              "initials": "C",
+              "fallback": false
+            },
+            {
+              "name": "FC Barcelona",
+              "key": "fc-barcelona",
+              "logo": "assets/logos/logos/football/fc-barcelona.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Fraikin BM Granollers",
+              "key": "fraikin-bm-granollers",
+              "logo": "assets/logos/logos/handball/fraikin-bm-granollers.svg",
+              "initials": "FG",
+              "fallback": false
+            },
+            {
+              "name": "Frigoríficos Morrazo",
+              "key": "frigorificos-morrazo",
+              "logo": "assets/logos/logos/handball/frigorificos-morrazo.svg",
+              "initials": "FM",
+              "fallback": false
+            },
+            {
+              "name": "Guadalajara",
+              "key": "guadalajara",
+              "logo": "assets/logos/logos/handball/guadalajara.png",
+              "initials": "G",
+              "fallback": false
+            },
+            {
+              "name": "Helvetia Anaitasuna",
+              "key": "helvetia-anaitasuna",
+              "logo": "assets/logos/logos/handball/helvetia-anaitasuna.svg",
+              "initials": "HA",
+              "fallback": false
+            },
+            {
+              "name": "Logroño La Rioja",
+              "key": "logrono-la-rioja",
+              "logo": "assets/logos/logos/handball/logrono-la-rioja.svg",
+              "initials": "LR",
+              "fallback": false
+            },
+            {
+              "name": "Nava",
+              "key": "nava",
+              "logo": "assets/logos/logos/handball/nava.svg",
+              "initials": "N",
+              "fallback": false
+            },
+            {
+              "name": "Sinfín",
+              "key": "sinfin",
+              "logo": "assets/logos/logos/handball/sinfin.png",
+              "initials": "S",
+              "fallback": false
+            },
+            {
+              "name": "Ángel Ximénez Puente Genil",
+              "key": "angel-ximenez-puente-genil",
+              "logo": "assets/logos/logos/handball/angel-ximenez-puente-genil.svg",
+              "initials": "AX",
+              "fallback": false
+            }
+          ]
+        }
+      }
+    },
+    "f1": {
+      "league": "Fórmula 1",
+      "seasons": {
+        "todas": {
+          "teams": [
+            {
+              "name": "AFM",
+              "key": "afm",
+              "logo": null,
+              "initials": "A",
+              "fallback": true
+            },
+            {
+              "name": "AGS",
+              "key": "ags",
+              "logo": null,
+              "initials": "A",
+              "fallback": true
+            },
+            {
+              "name": "ATS",
+              "key": "ats",
+              "logo": null,
+              "initials": "A",
+              "fallback": true
+            },
+            {
+              "name": "Adams",
+              "key": "adams",
+              "logo": null,
+              "initials": "A",
+              "fallback": true
+            },
+            {
+              "name": "Alfa Romeo",
+              "key": "alfa-romeo",
+              "logo": "assets/logos/logos/f1/alfa-romeo.png",
+              "initials": "AR",
+              "fallback": false
+            },
+            {
+              "name": "AlphaTauri",
+              "key": "alphatauri",
+              "logo": null,
+              "initials": "A",
+              "fallback": true
+            },
+            {
+              "name": "Alpine F1 Team",
+              "key": "alpine-f1-team",
+              "logo": null,
+              "initials": "AF",
+              "fallback": true
+            },
+            {
+              "name": "Alta",
+              "key": "alta",
+              "logo": null,
+              "initials": "A",
+              "fallback": true
+            },
+            {
+              "name": "Amon",
+              "key": "amon",
+              "logo": null,
+              "initials": "A",
+              "fallback": true
+            },
+            {
+              "name": "Andrea Moda",
+              "key": "andrea-moda",
+              "logo": null,
+              "initials": "AM",
+              "fallback": true
+            },
+            {
+              "name": "Arrows",
+              "key": "arrows",
+              "logo": null,
+              "initials": "A",
+              "fallback": true
+            },
+            {
+              "name": "Arzani-Volpini",
+              "key": "arzani-volpini",
+              "logo": null,
+              "initials": "AV",
+              "fallback": true
+            },
+            {
+              "name": "Aston Butterworth",
+              "key": "aston-butterworth",
+              "logo": null,
+              "initials": "AB",
+              "fallback": true
+            },
+            {
+              "name": "Aston Martin",
+              "key": "aston-martin",
+              "logo": "assets/logos/logos/f1/aston-martin.webp",
+              "initials": "AM",
+              "fallback": false
+            },
+            {
+              "name": "BAR",
+              "key": "bar",
+              "logo": null,
+              "initials": "B",
+              "fallback": true
+            },
+            {
+              "name": "BMW",
+              "key": "bmw",
+              "logo": null,
+              "initials": "B",
+              "fallback": true
+            },
+            {
+              "name": "BMW Sauber",
+              "key": "bmw-sauber",
+              "logo": null,
+              "initials": "BS",
+              "fallback": true
+            },
+            {
+              "name": "BRM",
+              "key": "brm",
+              "logo": null,
+              "initials": "B",
+              "fallback": true
+            },
+            {
+              "name": "BRM-Ford",
+              "key": "brm-ford",
+              "logo": null,
+              "initials": "BF",
+              "fallback": true
+            },
+            {
+              "name": "BRP",
+              "key": "brp",
+              "logo": null,
+              "initials": "B",
+              "fallback": true
+            },
+            {
+              "name": "Behra-Porsche",
+              "key": "behra-porsche",
+              "logo": null,
+              "initials": "BP",
+              "fallback": true
+            },
+            {
+              "name": "Bellasi",
+              "key": "bellasi",
+              "logo": null,
+              "initials": "B",
+              "fallback": true
+            },
+            {
+              "name": "Benetton",
+              "key": "benetton",
+              "logo": null,
+              "initials": "B",
+              "fallback": true
+            },
+            {
+              "name": "Boro",
+              "key": "boro",
+              "logo": null,
+              "initials": "B",
+              "fallback": true
+            },
+            {
+              "name": "Brabham",
+              "key": "brabham",
+              "logo": "assets/logos/logos/f1/brabham.png",
+              "initials": "B",
+              "fallback": false
+            },
+            {
+              "name": "Brabham-Alfa Romeo",
+              "key": "brabham-alfa-romeo",
+              "logo": null,
+              "initials": "BA",
+              "fallback": true
+            },
+            {
+              "name": "Brabham-BRM",
+              "key": "brabham-brm",
+              "logo": null,
+              "initials": "BB",
+              "fallback": true
+            },
+            {
+              "name": "Brabham-Climax",
+              "key": "brabham-climax",
+              "logo": null,
+              "initials": "BC",
+              "fallback": true
+            },
+            {
+              "name": "Brabham-Ford",
+              "key": "brabham-ford",
+              "logo": null,
+              "initials": "BF",
+              "fallback": true
+            },
+            {
+              "name": "Brabham-Repco",
+              "key": "brabham-repco",
+              "logo": null,
+              "initials": "BR",
+              "fallback": true
+            },
+            {
+              "name": "Brawn",
+              "key": "brawn",
+              "logo": null,
+              "initials": "B",
+              "fallback": true
+            },
+            {
+              "name": "Bromme",
+              "key": "bromme",
+              "logo": null,
+              "initials": "B",
+              "fallback": true
+            },
+            {
+              "name": "Bugatti",
+              "key": "bugatti",
+              "logo": null,
+              "initials": "B",
+              "fallback": true
+            },
+            {
+              "name": "Caterham",
+              "key": "caterham",
+              "logo": null,
+              "initials": "C",
+              "fallback": true
+            },
+            {
+              "name": "Christensen",
+              "key": "christensen",
+              "logo": null,
+              "initials": "C",
+              "fallback": true
+            },
+            {
+              "name": "Coloni",
+              "key": "coloni",
+              "logo": null,
+              "initials": "C",
+              "fallback": true
+            },
+            {
+              "name": "Connaught",
+              "key": "connaught",
+              "logo": null,
+              "initials": "C",
+              "fallback": true
+            },
+            {
+              "name": "Connew",
+              "key": "connew",
+              "logo": null,
+              "initials": "C",
+              "fallback": true
+            },
+            {
+              "name": "Cooper",
+              "key": "cooper",
+              "logo": null,
+              "initials": "C",
+              "fallback": true
+            },
+            {
+              "name": "Cooper-ATS",
+              "key": "cooper-ats",
+              "logo": null,
+              "initials": "CA",
+              "fallback": true
+            },
+            {
+              "name": "Cooper-Alfa Romeo",
+              "key": "cooper-alfa-romeo",
+              "logo": null,
+              "initials": "CA",
+              "fallback": true
+            },
+            {
+              "name": "Cooper-BRM",
+              "key": "cooper-brm",
+              "logo": null,
+              "initials": "CB",
+              "fallback": true
+            },
+            {
+              "name": "Cooper-Borgward",
+              "key": "cooper-borgward",
+              "logo": null,
+              "initials": "CB",
+              "fallback": true
+            },
+            {
+              "name": "Cooper-Castellotti",
+              "key": "cooper-castellotti",
+              "logo": null,
+              "initials": "CC",
+              "fallback": true
+            },
+            {
+              "name": "Cooper-Climax",
+              "key": "cooper-climax",
+              "logo": null,
+              "initials": "CC",
+              "fallback": true
+            },
+            {
+              "name": "Cooper-Ferrari",
+              "key": "cooper-ferrari",
+              "logo": null,
+              "initials": "CF",
+              "fallback": true
+            },
+            {
+              "name": "Cooper-Maserati",
+              "key": "cooper-maserati",
+              "logo": null,
+              "initials": "CM",
+              "fallback": true
+            },
+            {
+              "name": "Cooper-OSCA",
+              "key": "cooper-osca",
+              "logo": null,
+              "initials": "CO",
+              "fallback": true
+            },
+            {
+              "name": "Dallara",
+              "key": "dallara",
+              "logo": null,
+              "initials": "D",
+              "fallback": true
+            },
+            {
+              "name": "De Tomaso",
+              "key": "de-tomaso",
+              "logo": null,
+              "initials": "T",
+              "fallback": true
+            },
+            {
+              "name": "De Tomaso-Alfa Romeo",
+              "key": "de-tomaso-alfa-romeo",
+              "logo": null,
+              "initials": "TA",
+              "fallback": true
+            },
+            {
+              "name": "De Tomaso-Osca",
+              "key": "de-tomaso-osca",
+              "logo": null,
+              "initials": "TO",
+              "fallback": true
+            },
+            {
+              "name": "Deidt",
+              "key": "deidt",
+              "logo": null,
+              "initials": "D",
+              "fallback": true
+            },
+            {
+              "name": "Del Roy",
+              "key": "del-roy",
+              "logo": null,
+              "initials": "R",
+              "fallback": true
+            },
+            {
+              "name": "Derrington",
+              "key": "derrington",
+              "logo": null,
+              "initials": "D",
+              "fallback": true
+            },
+            {
+              "name": "Dunn",
+              "key": "dunn",
+              "logo": null,
+              "initials": "D",
+              "fallback": true
+            },
+            {
+              "name": "EMW",
+              "key": "emw",
+              "logo": null,
+              "initials": "E",
+              "fallback": true
+            },
+            {
+              "name": "ENB",
+              "key": "enb",
+              "logo": null,
+              "initials": "E",
+              "fallback": true
+            },
+            {
+              "name": "ERA",
+              "key": "era",
+              "logo": null,
+              "initials": "E",
+              "fallback": true
+            },
+            {
+              "name": "Eagle-Climax",
+              "key": "eagle-climax",
+              "logo": null,
+              "initials": "EC",
+              "fallback": true
+            },
+            {
+              "name": "Eagle-Weslake",
+              "key": "eagle-weslake",
+              "logo": null,
+              "initials": "EW",
+              "fallback": true
+            },
+            {
+              "name": "Elder",
+              "key": "elder",
+              "logo": null,
+              "initials": "E",
+              "fallback": true
+            },
+            {
+              "name": "Embassy Hill",
+              "key": "embassy-hill",
+              "logo": null,
+              "initials": "EH",
+              "fallback": true
+            },
+            {
+              "name": "Emeryson",
+              "key": "emeryson",
+              "logo": null,
+              "initials": "E",
+              "fallback": true
+            },
+            {
+              "name": "Ensign",
+              "key": "ensign",
+              "logo": null,
+              "initials": "E",
+              "fallback": true
+            },
+            {
+              "name": "Epperly",
+              "key": "epperly",
+              "logo": null,
+              "initials": "E",
+              "fallback": true
+            },
+            {
+              "name": "Euro Brun",
+              "key": "euro-brun",
+              "logo": null,
+              "initials": "EB",
+              "fallback": true
+            },
+            {
+              "name": "Ewing",
+              "key": "ewing",
+              "logo": null,
+              "initials": "E",
+              "fallback": true
+            },
+            {
+              "name": "Ferguson",
+              "key": "ferguson",
+              "logo": null,
+              "initials": "F",
+              "fallback": true
+            },
+            {
+              "name": "Ferrari",
+              "key": "ferrari",
+              "logo": "assets/logos/logos/f1/ferrari.webp",
+              "initials": "F",
+              "fallback": false
+            },
+            {
+              "name": "Fittipaldi",
+              "key": "fittipaldi",
+              "logo": null,
+              "initials": "F",
+              "fallback": true
+            },
+            {
+              "name": "Fondmetal",
+              "key": "fondmetal",
+              "logo": null,
+              "initials": "F",
+              "fallback": true
+            },
+            {
+              "name": "Footwork",
+              "key": "footwork",
+              "logo": null,
+              "initials": "F",
+              "fallback": true
+            },
+            {
+              "name": "Force India",
+              "key": "force-india",
+              "logo": null,
+              "initials": "FI",
+              "fallback": true
+            },
+            {
+              "name": "Forti",
+              "key": "forti",
+              "logo": null,
+              "initials": "F",
+              "fallback": true
+            },
+            {
+              "name": "Frazer Nash",
+              "key": "frazer-nash",
+              "logo": null,
+              "initials": "FN",
+              "fallback": true
+            },
+            {
+              "name": "Gilby",
+              "key": "gilby",
+              "logo": null,
+              "initials": "G",
+              "fallback": true
+            },
+            {
+              "name": "Gordini",
+              "key": "gordini",
+              "logo": null,
+              "initials": "G",
+              "fallback": true
+            },
+            {
+              "name": "HRT",
+              "key": "hrt",
+              "logo": null,
+              "initials": "H",
+              "fallback": true
+            },
+            {
+              "name": "HWM",
+              "key": "hwm",
+              "logo": null,
+              "initials": "H",
+              "fallback": true
+            },
+            {
+              "name": "Haas F1 Team",
+              "key": "haas-f1-team",
+              "logo": null,
+              "initials": "HF",
+              "fallback": true
+            },
+            {
+              "name": "Hall",
+              "key": "hall",
+              "logo": null,
+              "initials": "H",
+              "fallback": true
+            },
+            {
+              "name": "Hesketh",
+              "key": "hesketh",
+              "logo": null,
+              "initials": "H",
+              "fallback": true
+            },
+            {
+              "name": "Honda",
+              "key": "honda",
+              "logo": null,
+              "initials": "H",
+              "fallback": true
+            },
+            {
+              "name": "Iso Marlboro",
+              "key": "iso-marlboro",
+              "logo": null,
+              "initials": "IM",
+              "fallback": true
+            },
+            {
+              "name": "JBW",
+              "key": "jbw",
+              "logo": null,
+              "initials": "J",
+              "fallback": true
+            },
+            {
+              "name": "Jaguar",
+              "key": "jaguar",
+              "logo": null,
+              "initials": "J",
+              "fallback": true
+            },
+            {
+              "name": "Jordan",
+              "key": "jordan",
+              "logo": "assets/logos/logos/f1/jordan.png",
+              "initials": "J",
+              "fallback": false
+            },
+            {
+              "name": "Klenk",
+              "key": "klenk",
+              "logo": null,
+              "initials": "K",
+              "fallback": true
+            },
+            {
+              "name": "Kojima",
+              "key": "kojima",
+              "logo": null,
+              "initials": "K",
+              "fallback": true
+            },
+            {
+              "name": "Kurtis Kraft",
+              "key": "kurtis-kraft",
+              "logo": null,
+              "initials": "KK",
+              "fallback": true
+            },
+            {
+              "name": "Kuzma",
+              "key": "kuzma",
+              "logo": null,
+              "initials": "K",
+              "fallback": true
+            },
+            {
+              "name": "LDS",
+              "key": "lds",
+              "logo": null,
+              "initials": "L",
+              "fallback": true
+            },
+            {
+              "name": "LDS-Alfa Romeo",
+              "key": "lds-alfa-romeo",
+              "logo": null,
+              "initials": "LA",
+              "fallback": true
+            },
+            {
+              "name": "LDS-Climax",
+              "key": "lds-climax",
+              "logo": null,
+              "initials": "LC",
+              "fallback": true
+            },
+            {
+              "name": "LEC",
+              "key": "lec",
+              "logo": null,
+              "initials": "L",
+              "fallback": true
+            },
+            {
+              "name": "Lambo",
+              "key": "lambo",
+              "logo": null,
+              "initials": "L",
+              "fallback": true
+            },
+            {
+              "name": "Lancia",
+              "key": "lancia",
+              "logo": null,
+              "initials": "L",
+              "fallback": true
+            },
+            {
+              "name": "Langley",
+              "key": "langley",
+              "logo": null,
+              "initials": "L",
+              "fallback": true
+            },
+            {
+              "name": "Larrousse",
+              "key": "larrousse",
+              "logo": null,
+              "initials": "L",
+              "fallback": true
+            },
+            {
+              "name": "Lesovsky",
+              "key": "lesovsky",
+              "logo": null,
+              "initials": "L",
+              "fallback": true
+            },
+            {
+              "name": "Leyton House",
+              "key": "leyton-house",
+              "logo": null,
+              "initials": "LH",
+              "fallback": true
+            },
+            {
+              "name": "Ligier",
+              "key": "ligier",
+              "logo": null,
+              "initials": "L",
+              "fallback": true
+            },
+            {
+              "name": "Lola",
+              "key": "lola",
+              "logo": null,
+              "initials": "L",
+              "fallback": true
+            },
+            {
+              "name": "Lotus",
+              "key": "lotus",
+              "logo": "assets/logos/logos/f1/lotus.png",
+              "initials": "L",
+              "fallback": false
+            },
+            {
+              "name": "Lotus F1",
+              "key": "lotus-f1",
+              "logo": null,
+              "initials": "LF",
+              "fallback": true
+            },
+            {
+              "name": "Lotus-BRM",
+              "key": "lotus-brm",
+              "logo": null,
+              "initials": "LB",
+              "fallback": true
+            },
+            {
+              "name": "Lotus-Borgward",
+              "key": "lotus-borgward",
+              "logo": null,
+              "initials": "LB",
+              "fallback": true
+            },
+            {
+              "name": "Lotus-Climax",
+              "key": "lotus-climax",
+              "logo": null,
+              "initials": "LC",
+              "fallback": true
+            },
+            {
+              "name": "Lotus-Ford",
+              "key": "lotus-ford",
+              "logo": null,
+              "initials": "LF",
+              "fallback": true
+            },
+            {
+              "name": "Lotus-Maserati",
+              "key": "lotus-maserati",
+              "logo": null,
+              "initials": "LM",
+              "fallback": true
+            },
+            {
+              "name": "Lotus-Pratt &amp; Whitney",
+              "key": "lotus-pratt-amp-whitney",
+              "logo": null,
+              "initials": "LP",
+              "fallback": true
+            },
+            {
+              "name": "Lyncar",
+              "key": "lyncar",
+              "logo": null,
+              "initials": "L",
+              "fallback": true
+            },
+            {
+              "name": "MBM",
+              "key": "mbm",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "MF1",
+              "key": "mf1",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Maki",
+              "key": "maki",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Manor Marussia",
+              "key": "manor-marussia",
+              "logo": null,
+              "initials": "MM",
+              "fallback": true
+            },
+            {
+              "name": "March",
+              "key": "march",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "March-Alfa Romeo",
+              "key": "march-alfa-romeo",
+              "logo": null,
+              "initials": "MA",
+              "fallback": true
+            },
+            {
+              "name": "March-Ford",
+              "key": "march-ford",
+              "logo": null,
+              "initials": "MF",
+              "fallback": true
+            },
+            {
+              "name": "Marchese",
+              "key": "marchese",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Martini",
+              "key": "martini",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Marussia",
+              "key": "marussia",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Maserati",
+              "key": "maserati",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Matra",
+              "key": "matra",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Matra-Ford",
+              "key": "matra-ford",
+              "logo": null,
+              "initials": "MF",
+              "fallback": true
+            },
+            {
+              "name": "McLaren",
+              "key": "mclaren",
+              "logo": "assets/logos/logos/f1/mclaren.webp",
+              "initials": "M",
+              "fallback": false
+            },
+            {
+              "name": "McLaren-Alfa Romeo",
+              "key": "mclaren-alfa-romeo",
+              "logo": null,
+              "initials": "MA",
+              "fallback": true
+            },
+            {
+              "name": "McLaren-BRM",
+              "key": "mclaren-brm",
+              "logo": null,
+              "initials": "MB",
+              "fallback": true
+            },
+            {
+              "name": "McLaren-Ford",
+              "key": "mclaren-ford",
+              "logo": null,
+              "initials": "MF",
+              "fallback": true
+            },
+            {
+              "name": "McLaren-Serenissima",
+              "key": "mclaren-serenissima",
+              "logo": null,
+              "initials": "MS",
+              "fallback": true
+            },
+            {
+              "name": "Mercedes",
+              "key": "mercedes",
+              "logo": "assets/logos/logos/f1/mercedes.webp",
+              "initials": "M",
+              "fallback": false
+            },
+            {
+              "name": "Merzario",
+              "key": "merzario",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Meskowski",
+              "key": "meskowski",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Milano",
+              "key": "milano",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Minardi",
+              "key": "minardi",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Moore",
+              "key": "moore",
+              "logo": null,
+              "initials": "M",
+              "fallback": true
+            },
+            {
+              "name": "Nichels",
+              "key": "nichels",
+              "logo": null,
+              "initials": "N",
+              "fallback": true
+            },
+            {
+              "name": "OSCA",
+              "key": "osca",
+              "logo": null,
+              "initials": "O",
+              "fallback": true
+            },
+            {
+              "name": "Olson",
+              "key": "olson",
+              "logo": null,
+              "initials": "O",
+              "fallback": true
+            },
+            {
+              "name": "Onyx",
+              "key": "onyx",
+              "logo": null,
+              "initials": "O",
+              "fallback": true
+            },
+            {
+              "name": "Osella",
+              "key": "osella",
+              "logo": null,
+              "initials": "O",
+              "fallback": true
+            },
+            {
+              "name": "Pacific",
+              "key": "pacific",
+              "logo": null,
+              "initials": "P",
+              "fallback": true
+            },
+            {
+              "name": "Pankratz",
+              "key": "pankratz",
+              "logo": null,
+              "initials": "P",
+              "fallback": true
+            },
+            {
+              "name": "Parnelli",
+              "key": "parnelli",
+              "logo": null,
+              "initials": "P",
+              "fallback": true
+            },
+            {
+              "name": "Pawl",
+              "key": "pawl",
+              "logo": null,
+              "initials": "P",
+              "fallback": true
+            },
+            {
+              "name": "Penske",
+              "key": "penske",
+              "logo": null,
+              "initials": "P",
+              "fallback": true
+            },
+            {
+              "name": "Phillips",
+              "key": "phillips",
+              "logo": null,
+              "initials": "P",
+              "fallback": true
+            },
+            {
+              "name": "Politoys",
+              "key": "politoys",
+              "logo": null,
+              "initials": "P",
+              "fallback": true
+            },
+            {
+              "name": "Porsche",
+              "key": "porsche",
+              "logo": null,
+              "initials": "P",
+              "fallback": true
+            },
+            {
+              "name": "Prost",
+              "key": "prost",
+              "logo": null,
+              "initials": "P",
+              "fallback": true
+            },
+            {
+              "name": "Protos",
+              "key": "protos",
+              "logo": null,
+              "initials": "P",
+              "fallback": true
+            },
+            {
+              "name": "RAM",
+              "key": "ram",
+              "logo": null,
+              "initials": "R",
+              "fallback": true
+            },
+            {
+              "name": "RB F1 Team",
+              "key": "rb-f1-team",
+              "logo": null,
+              "initials": "RF",
+              "fallback": true
+            },
+            {
+              "name": "RE",
+              "key": "re",
+              "logo": null,
+              "initials": "R",
+              "fallback": true
+            },
+            {
+              "name": "Racing Point",
+              "key": "racing-point",
+              "logo": null,
+              "initials": "RP",
+              "fallback": true
+            },
+            {
+              "name": "Rae",
+              "key": "rae",
+              "logo": null,
+              "initials": "R",
+              "fallback": true
+            },
+            {
+              "name": "Rebaque",
+              "key": "rebaque",
+              "logo": null,
+              "initials": "R",
+              "fallback": true
+            },
+            {
+              "name": "Red Bull",
+              "key": "red-bull",
+              "logo": "assets/logos/logos/f1/red-bull.webp",
+              "initials": "RB",
+              "fallback": false
+            },
+            {
+              "name": "Renault",
+              "key": "renault",
+              "logo": "assets/logos/logos/f1/renault.png",
+              "initials": "R",
+              "fallback": false
+            },
+            {
+              "name": "Rial",
+              "key": "rial",
+              "logo": null,
+              "initials": "R",
+              "fallback": true
+            },
+            {
+              "name": "Sauber",
+              "key": "sauber",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Scarab",
+              "key": "scarab",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Schroeder",
+              "key": "schroeder",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Scirocco",
+              "key": "scirocco",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Shadow",
+              "key": "shadow",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Shadow-Ford",
+              "key": "shadow-ford",
+              "logo": null,
+              "initials": "SF",
+              "fallback": true
+            },
+            {
+              "name": "Shadow-Matra",
+              "key": "shadow-matra",
+              "logo": null,
+              "initials": "SM",
+              "fallback": true
+            },
+            {
+              "name": "Shannon",
+              "key": "shannon",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Sherman",
+              "key": "sherman",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Simca",
+              "key": "simca",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Simtek",
+              "key": "simtek",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Snowberger",
+              "key": "snowberger",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Spirit",
+              "key": "spirit",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Spyker",
+              "key": "spyker",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Spyker MF1",
+              "key": "spyker-mf1",
+              "logo": null,
+              "initials": "SM",
+              "fallback": true
+            },
+            {
+              "name": "Stebro",
+              "key": "stebro",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Stevens",
+              "key": "stevens",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Stewart",
+              "key": "stewart",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Super Aguri",
+              "key": "super-aguri",
+              "logo": null,
+              "initials": "SA",
+              "fallback": true
+            },
+            {
+              "name": "Surtees",
+              "key": "surtees",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Sutton",
+              "key": "sutton",
+              "logo": null,
+              "initials": "S",
+              "fallback": true
+            },
+            {
+              "name": "Talbot-Lago",
+              "key": "talbot-lago",
+              "logo": null,
+              "initials": "TL",
+              "fallback": true
+            },
+            {
+              "name": "Team Lotus",
+              "key": "team-lotus",
+              "logo": null,
+              "initials": "TL",
+              "fallback": true
+            },
+            {
+              "name": "Tec-Mec",
+              "key": "tec-mec",
+              "logo": null,
+              "initials": "TM",
+              "fallback": true
+            },
+            {
+              "name": "Tecno",
+              "key": "tecno",
+              "logo": null,
+              "initials": "T",
+              "fallback": true
+            },
+            {
+              "name": "Theodore",
+              "key": "theodore",
+              "logo": null,
+              "initials": "T",
+              "fallback": true
+            },
+            {
+              "name": "Token",
+              "key": "token",
+              "logo": null,
+              "initials": "T",
+              "fallback": true
+            },
+            {
+              "name": "Toleman",
+              "key": "toleman",
+              "logo": null,
+              "initials": "T",
+              "fallback": true
+            },
+            {
+              "name": "Toro Rosso",
+              "key": "toro-rosso",
+              "logo": null,
+              "initials": "TR",
+              "fallback": true
+            },
+            {
+              "name": "Toyota",
+              "key": "toyota",
+              "logo": null,
+              "initials": "T",
+              "fallback": true
+            },
+            {
+              "name": "Trevis",
+              "key": "trevis",
+              "logo": null,
+              "initials": "T",
+              "fallback": true
+            },
+            {
+              "name": "Trojan",
+              "key": "trojan",
+              "logo": null,
+              "initials": "T",
+              "fallback": true
+            },
+            {
+              "name": "Turner",
+              "key": "turner",
+              "logo": null,
+              "initials": "T",
+              "fallback": true
+            },
+            {
+              "name": "Tyrrell",
+              "key": "tyrrell",
+              "logo": "assets/logos/logos/f1/tyrrell.png",
+              "initials": "T",
+              "fallback": false
+            },
+            {
+              "name": "Vanwall",
+              "key": "vanwall",
+              "logo": null,
+              "initials": "V",
+              "fallback": true
+            },
+            {
+              "name": "Veritas",
+              "key": "veritas",
+              "logo": null,
+              "initials": "V",
+              "fallback": true
+            },
+            {
+              "name": "Virgin",
+              "key": "virgin",
+              "logo": null,
+              "initials": "V",
+              "fallback": true
+            },
+            {
+              "name": "Watson",
+              "key": "watson",
+              "logo": null,
+              "initials": "W",
+              "fallback": true
+            },
+            {
+              "name": "Wetteroth",
+              "key": "wetteroth",
+              "logo": null,
+              "initials": "W",
+              "fallback": true
+            },
+            {
+              "name": "Williams",
+              "key": "williams",
+              "logo": "assets/logos/logos/f1/williams.webp",
+              "initials": "W",
+              "fallback": false
+            },
+            {
+              "name": "Wolf",
+              "key": "wolf",
+              "logo": null,
+              "initials": "W",
+              "fallback": true
+            },
+            {
+              "name": "Zakspeed",
+              "key": "zakspeed",
+              "logo": null,
+              "initials": "Z",
+              "fallback": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -105,6 +105,20 @@ body {
   font-size: 11px;
 }
 
+.brand-logo {
+  display: block;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px rgba(245, 183, 0, 0.18));
+}
+
+.brand-logo-sm {
+  width: 42px;
+  height: 42px;
+}
+
 .status-dot {
   width: 7px;
   height: 7px;
@@ -900,6 +914,42 @@ body {
   height: 24px;
   border-radius: 7px;
   font-size: 7px;
+}
+
+.team-badge.has-team-logo {
+  background: #f8fafc;
+  padding: 3px;
+  border-color: rgba(0, 0, 0, 0.18);
+  color: #0f172a;
+  text-shadow: none;
+}
+
+.team-badge.has-team-logo[data-logo-bg="dark"] {
+  background: #0b1220;
+  border-color: #334155;
+}
+
+.team-badge.has-team-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.team-badge.has-team-logo .team-badge-initials {
+  display: none;
+}
+
+.team-logo.has-team-logo {
+  background: #f8fafc;
+}
+
+.team-logo.has-team-logo[data-logo-bg="dark"] {
+  background: #0b1220;
+}
+
+.team-logo.has-team-logo .team-logo-fallback {
+  display: none;
 }
 
 .team-cell {
@@ -2311,4 +2361,766 @@ body.modal-open {
   .match-loading {
     padding: 0.9rem;
   }
+}
+
+.theme-f1 {
+  --accent: #ef4444;
+  --accent-2: #f59e0b;
+  --accent-soft: rgba(239, 68, 68, 0.14);
+  --accent-line: rgba(239, 68, 68, 0.32);
+}
+
+.f1-hero {
+  background:
+    radial-gradient(620px 280px at 88% 0%, rgba(239, 68, 68, 0.18), transparent 66%),
+    radial-gradient(420px 240px at 5% 100%, rgba(245, 158, 11, 0.08), transparent 70%),
+    linear-gradient(135deg, rgba(24, 18, 22, 0.96), rgba(5, 8, 15, 0.92));
+}
+
+.f1-champion-card {
+  min-width: 210px;
+  border-color: rgba(239, 68, 68, 0.22);
+  background:
+    radial-gradient(180px 120px at 50% 0%, rgba(239, 68, 68, 0.16), transparent 70%),
+    rgba(5, 8, 15, 0.64);
+}
+
+.f1-code {
+  display: inline-flex;
+  width: 34px;
+  height: 25px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.92), rgba(127, 29, 29, 0.95));
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.f1-code-lg {
+  width: 56px;
+  height: 40px;
+  border-radius: 11px;
+  font-size: 15px;
+}
+
+.f1-code-xl {
+  width: 78px;
+  height: 54px;
+  border-radius: 15px;
+  font-size: 22px;
+}
+
+.f1-driver-cell {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.f1-driver-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: #e2e8f0;
+}
+
+.f1-driver-team {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6rem;
+  color: #64748b;
+}
+
+.f1-fastest {
+  margin-left: auto;
+  border-radius: 5px;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  background: rgba(251, 191, 36, 0.1);
+  padding: 0.1rem 0.28rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7px;
+  font-weight: 800;
+  color: #fbbf24;
+}
+
+.f1-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  padding: 0.16rem 0.42rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.f1-status-fin {
+  border-color: rgba(34, 197, 94, 0.28);
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+}
+
+.f1-status-dnf {
+  border-color: rgba(244, 63, 94, 0.3);
+  background: rgba(244, 63, 94, 0.12);
+  color: #fda4af;
+}
+
+.f1-status-dns {
+  border-color: rgba(245, 158, 11, 0.3);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fcd34d;
+}
+
+.f1-status-dq {
+  border-color: rgba(167, 139, 250, 0.32);
+  background: rgba(167, 139, 250, 0.12);
+  color: #c4b5fd;
+}
+
+.f1-status-nc {
+  border-color: rgba(148, 163, 184, 0.24);
+  background: rgba(148, 163, 184, 0.1);
+  color: #cbd5e1;
+}
+
+.f1-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.f1-legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.025);
+  padding: 0.5rem 0.6rem;
+  font-size: 9px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.f1-legend-item strong {
+  flex: none;
+  color: #cbd5e1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+}
+
+.f1-race-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.f1-race-card:hover,
+.f1-race-card:focus-visible {
+  border-color: var(--accent-line);
+  box-shadow: 0 22px 55px -38px var(--accent);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.f1-race-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.f1-round {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.24);
+  background: rgba(239, 68, 68, 0.1);
+  padding: 0.35rem 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  font-weight: 700;
+  color: #fca5a5;
+}
+
+.f1-open-hint {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.f1-race-card:hover .f1-open-hint {
+  color: var(--accent);
+}
+
+.f1-race-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.65rem;
+  font-size: 9px;
+  color: #64748b;
+}
+
+.f1-race-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.f1-race-meta strong {
+  color: #cbd5e1;
+  font-weight: 650;
+}
+
+.f1-openf1,
+.f1-leader-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  background: rgba(96, 165, 250, 0.08);
+  padding: 0.25rem 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+.f1-leader-chip {
+  border-color: rgba(239, 68, 68, 0.22);
+  background: rgba(239, 68, 68, 0.08);
+  color: #fca5a5;
+}
+
+.f1-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.f1-podium-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.025);
+  padding: 0.55rem;
+}
+
+.f1-podium-place {
+  display: inline-flex;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+
+.f1-podium-item:first-child .f1-podium-place {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+}
+
+.f1-podium-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.68rem;
+  font-weight: 650;
+  color: #e2e8f0;
+}
+
+.f1-podium-team {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.58rem;
+  color: #64748b;
+}
+
+.f1-podium-points {
+  margin-left: auto;
+  flex: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: #94a3b8;
+}
+
+.f1-result-table {
+  min-width: 930px;
+}
+
+.f1-result-table tbody tr:hover {
+  background: rgba(239, 68, 68, 0.035);
+}
+
+.f1-row-dnf {
+  background: rgba(244, 63, 94, 0.025);
+}
+
+.f1-time-cell {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.66rem;
+  color: #94a3b8;
+}
+
+.f1-top-list {
+  display: grid;
+}
+
+.f1-top-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  padding: 0.58rem 0.1rem;
+}
+
+.f1-top-row:last-child {
+  border-bottom: 0;
+}
+
+.f1-top-pos {
+  width: 20px;
+  flex: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: #475569;
+}
+
+.f1-top-info {
+  flex: 1;
+}
+
+.f1-top-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: #e2e8f0;
+}
+
+.f1-top-team {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6rem;
+  color: #64748b;
+}
+
+.f1-top-points {
+  flex: none;
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.f1-top-points small {
+  margin-left: 0.15rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7px;
+  color: #64748b;
+}
+
+.f1-standings-table {
+  min-width: 1080px;
+}
+
+.f1-compare-selectors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.f1-select-label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.f1-select-label select {
+  width: 100%;
+  appearance: none;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(5, 8, 15, 0.66);
+  padding: 0.7rem 0.8rem;
+  font-size: 0.76rem;
+  font-weight: 550;
+  color: #e2e8f0;
+  outline: none;
+}
+
+.f1-select-label select:focus {
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.f1-compare-vs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.08);
+  padding: 0.4rem 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  color: #fca5a5;
+}
+
+.f1-compare-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.f1-compare-head > .f1-compare-vs {
+  align-self: center;
+}
+
+.f1-compare-driver {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(140px 80px at 50% 0%, rgba(239, 68, 68, 0.1), transparent 73%),
+    rgba(255, 255, 255, 0.02);
+  padding: 0.9rem 0.7rem;
+  text-align: center;
+}
+
+.f1-compare-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.f1-compare-team {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.62rem;
+  color: #64748b;
+}
+
+.f1-compare-rank {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.035);
+  padding: 0.22rem 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: #94a3b8;
+}
+
+.f1-compare-stats {
+  overflow: hidden;
+  margin-top: 1rem;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.f1-compare-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  padding: 0.5rem 0.8rem;
+}
+
+.f1-compare-row:last-child {
+  border-bottom: 0;
+}
+
+.f1-compare-side {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.f1-compare-side.is-right {
+  text-align: right;
+}
+
+.f1-compare-value {
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.f1-compare-side.is-better .f1-compare-value {
+  color: #fca5a5;
+}
+
+.f1-compare-bar {
+  display: block;
+  overflow: hidden;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.f1-compare-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.5), #ef4444);
+}
+
+.f1-compare-side.is-left .f1-compare-bar span {
+  margin-left: auto;
+}
+
+.f1-compare-label {
+  text-align: center;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.f1-modal-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(180px, 0.5fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.f1-modal-title {
+  margin-top: 0.5rem;
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f8fafc;
+}
+
+.f1-modal-winner {
+  border-radius: 14px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.06);
+  padding: 0.9rem;
+  text-align: center;
+}
+
+.f1-modal-winner-name {
+  margin-top: 0.3rem;
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+@media (max-width: 767px) {
+  .f1-podium,
+  .f1-compare-head,
+  .f1-compare-selectors,
+  .f1-modal-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .f1-compare-head > .f1-compare-vs,
+  .f1-compare-selectors > .f1-compare-vs {
+    justify-self: center;
+  }
+
+  .f1-compare-row {
+    grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+    gap: 0.45rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .f1-compare-label {
+    font-size: 7px;
+  }
+
+  .f1-open-hint {
+    display: none;
+  }
+
+  .f1-podium-points {
+    margin-left: auto;
+  }
+}
+
+#dashboard-view {
+  background:
+    radial-gradient(ellipse 80% 50% at 55% -20%, var(--accent-soft), transparent 62%),
+    var(--ink-950);
+}
+
+.f1-modal {
+  --home-color: #ef4444;
+  --away-color: #f59e0b;
+}
+
+.f1-fastest-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  background: rgba(251, 191, 36, 0.055);
+  padding: 0.65rem 0.75rem;
+  font-size: 0.7rem;
+  color: #cbd5e1;
+}
+
+.f1-fastest-card strong {
+  color: #fcd34d;
+}
+
+.f1-fastest-card span {
+  color: #64748b;
+}
+
+.f1-compare-panel .panel-subtitle,
+.f1-race-head .panel-subtitle {
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Logos de equipos y escuderías (fallback visual garantizado)
+   ========================================================================== */
+
+.team-badge-fallback,
+.team-logo-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace, monospace;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+.team-badge-fallback {
+  font-size: 8px;
+}
+
+.team-logo-fallback {
+  font-size: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.team-logo-fallback-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace, monospace;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  user-select: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Imagen de logo: contención sin deformar */
+.team-logo img,
+.team-badge.has-team-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.35));
+}
+
+/* Fondo oscuro para logotipos blancos (McLaren, Williams) */
+.team-badge.has-team-logo[data-logo-bg="dark"],
+.team-logo.has-team-logo[data-logo-bg="dark"] {
+  background: #0b1220;
+  border-color: #334155;
+}
+
+/* Utilitario para escuderías F1 en tablas y comparador */
+.f1-team-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* Tallas específicas para resultados y modal F1 */
+.f1-team-logo .team-badge-sm,
+.team-badge.team-badge-sm.has-team-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  padding: 2px;
+}
+
+.f1-team-logo .team-badge-lg,
+.team-badge.team-badge-lg.has-team-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  padding: 4px;
 }

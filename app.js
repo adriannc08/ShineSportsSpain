@@ -12,11 +12,14 @@
 import {
   SPORTS,
   VIEWS,
+  F1_STATUS_CODES,
+  F1_STATUS_LEGEND,
   SportsDataService,
   getSeasonsForSport,
   isValidSeason,
   setAvailableSeasons
 } from './api_connector.js';
+import { teamBadge, teamLogoMarkup } from './data/team-logos.js';
 
 /* ========================================================================== */
 /* 1. Configuración, estado y referencias                                     */
@@ -59,7 +62,8 @@ const state = {
   data: null,
   activeKey: null,
   requestId: 0,
-  loading: false
+  loading: false,
+  f1Compare: { a: null, b: null }
 };
 
 const notifiedKeys = new Set();
@@ -96,6 +100,7 @@ const els = {
   sidebarUpdated: $('#sidebar-updated'),
   sidebarLeagueName: $('#sidebar-league-name'),
   sidebarSportIcon: $('#sidebar-sport-icon'),
+  sidebarSportContext: $('#sidebar-sport-context'),
   sidebarSeason: $('#sidebar-season'),
   sidebarTeamCount: $('#sidebar-team-count'),
   breadcrumbLeague: $('#breadcrumb-league'),
@@ -136,6 +141,14 @@ const percent = (value, digits = 0) => `${number(Number(value) * 100, digits)}%`
 
 const currentSport = () => SPORTS[state.sport] ?? SPORTS.futbol;
 
+const viewsForSport = (sport) => {
+  const configured = SPORTS[sport]?.views;
+  if (Array.isArray(configured) && configured.length) {
+    return configured.filter((view) => VIEWS[view]);
+  }
+  return ['overview', 'standings', 'results', 'leaders'].filter((view) => VIEWS[view]);
+};
+
 const populateSeasonOptions = (sport, selected = '') => {
   const validSport = Boolean(sport && SPORTS[sport]);
   const seasons = validSport ? getSeasonsForSport(sport) : [];
@@ -159,13 +172,34 @@ const populateSeasonOptions = (sport, selected = '') => {
   }
 
   const value = seasons.includes(selected) ? selected : seasons[0];
-  els.seasonSelect.innerHTML = seasons
-    .map((season) => `<option value="${escapeHtml(season)}">${escapeHtml(season)}</option>`)
-    .join('');
+  let optionsMarkup = '';
+
+  if (sport === 'f1') {
+    const decades = new Map();
+    seasons.forEach((season) => {
+      const decade = Math.floor(Number(season) / 10) * 10;
+      if (!decades.has(decade)) decades.set(decade, []);
+      decades.get(decade).push(season);
+    });
+    optionsMarkup = [...decades.entries()]
+      .map(([decade, items]) => `
+        <optgroup label="${decade}s">
+          ${items.map((season) => `<option value="${escapeHtml(season)}">${escapeHtml(season)}</option>`).join('')}
+        </optgroup>`)
+      .join('');
+  } else {
+    optionsMarkup = seasons
+      .map((season) => `<option value="${escapeHtml(season)}">${escapeHtml(season)}</option>`)
+      .join('');
+  }
+
+  els.seasonSelect.innerHTML = optionsMarkup;
   els.seasonSelect.disabled = false;
   els.seasonSelect.value = value;
   if (els.seasonHint) {
-    els.seasonHint.textContent = `${seasons.length} temporadas disponibles · selecciona una para consultar.`;
+    els.seasonHint.textContent = sport === 'f1'
+      ? `${seasons.length} temporadas · F1 1950–2025, agrupadas por década.`
+      : `${seasons.length} temporadas disponibles · selecciona una para consultar.`;
   }
 };
 
@@ -237,11 +271,8 @@ const teamShort = (name) => {
   return initials(name);
 };
 
-const teamBadge = (name, size = '') => {
-  const hue = teamHue(name);
-  const sizeClass = size ? ` ${size}` : '';
-  return `<span class="team-badge${sizeClass}" style="--badge-hue:${hue}" title="${escapeHtml(name)}">${escapeHtml(teamShort(name))}</span>`;
-};
+/* teamBadge y teamLogoMarkup se importan de ./data/team-logos.js */
+
 
 const icon = (name, className = 'h-4 w-4') => {
   const paths = {
@@ -261,6 +292,7 @@ const icon = (name, className = 'h-4 w-4') => {
     alert: '<path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>',
     whistle: '<circle cx="12" cy="12" r="8"></circle><path d="M12 4v8l4 4"></path>',
     x: '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>',
+    flag: '<path d="M5 21V4"></path><path d="M5 4h13l-2.5 4L18 12H5"></path>',
     ball: '<circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M3 12h18"></path><path d="m5.6 5.6 12.8 12.8"></path><path d="m18.4 5.6-12.8 12.8"></path>'
   };
 
@@ -362,16 +394,19 @@ const parseRoute = () => {
 
   if (!SPORTS[sport] || !isValidSeason(sport, season)) return null;
 
+  const allowed = viewsForSport(sport);
   return {
     sport,
     season,
-    view: VIEWS[view] ? view : 'overview'
+    view: allowed.includes(view) ? view : 'overview'
   };
 };
 
 const navigate = (sport, season, view = 'overview') => {
   if (!SPORTS[sport] || !isValidSeason(sport, season)) return;
-  const target = `#/liga/${sport}/${season}/${VIEWS[view] ? view : 'overview'}`;
+  const allowed = viewsForSport(sport);
+  const safeView = allowed.includes(view) ? view : 'overview';
+  const target = `#/liga/${sport}/${season}/${safeView}`;
 
   if (window.location.hash === target) {
     handleRoute();
@@ -385,8 +420,8 @@ const showWelcome = () => {
   closeMatchModal({ restoreFocus: false });
   els.dashboard.classList.add('hidden');
   els.welcome.classList.remove('hidden');
-  els.dashboard.classList.remove('theme-futbol', 'theme-baloncesto', 'theme-balonmano');
-  document.title = 'IberiaStats · Estadísticas de ligas españolas';
+  els.dashboard.classList.remove('theme-futbol', 'theme-baloncesto', 'theme-balonmano', 'theme-f1');
+  document.title = 'IberiaStats · Estadísticas de ligas y Fórmula 1';
   window.scrollTo({ top: 0, behavior: 'auto' });
 };
 
@@ -480,6 +515,7 @@ const loadDataset = async (sport, season, view = 'overview') => {
   state.view = view;
   state.activeKey = `${sport}:${season}`;
   state.data = null;
+  state.f1Compare = { a: null, b: null };
 
   setLoading(true, sport, season);
 
@@ -520,6 +556,11 @@ const loadDataset = async (sport, season, view = 'overview') => {
 
 const viewCount = (view) => {
   if (!state.data) return '';
+  if (state.sport === 'f1') {
+    if (view === 'standings') return String(state.data.drivers?.length ?? '');
+    if (view === 'results') return String(state.data.races?.length ?? '');
+    return '';
+  }
   if (view === 'standings') return String(state.data.standings?.length ?? '');
   if (view === 'results') return String(new Set((state.data.results ?? []).map((item) => item.round)).size);
   if (view === 'leaders') {
@@ -531,13 +572,16 @@ const viewCount = (view) => {
 };
 
 const buildNavMarkup = (mobile = false) => {
-  const views = Object.values(VIEWS);
+  const views = viewsForSport(state.sport)
+    .map((viewId) => VIEWS[viewId])
+    .filter(Boolean);
 
   return views.map((view) => {
     const active = state.view === view.id;
     const count = viewCount(view.id);
     const className = mobile ? 'tab-item' : 'nav-item';
     const activeClass = active ? ' is-active' : '';
+    const shortLabel = state.sport === 'f1' && view.id === 'results' ? 'Carreras' : view.shortLabel;
 
     return `
       <button
@@ -547,7 +591,7 @@ const buildNavMarkup = (mobile = false) => {
         ${active ? 'aria-current="page"' : ''}
       >
         <span class="nav-icon">${icon(view.icon, mobile ? 'h-3.5 w-3.5' : 'h-4 w-4')}</span>
-        <span>${mobile ? view.shortLabel : view.label}</span>
+        <span>${mobile ? shortLabel : view.label}</span>
         ${count && !mobile ? `<span class="nav-count">${count}</span>` : ''}
       </button>`;
   }).join('');
@@ -608,13 +652,18 @@ const renderShell = () => {
 
   els.welcome.classList.add('hidden');
   els.dashboard.classList.remove('hidden');
-  els.dashboard.classList.remove('theme-futbol', 'theme-baloncesto', 'theme-balonmano');
+  els.dashboard.classList.remove('theme-futbol', 'theme-baloncesto', 'theme-balonmano', 'theme-f1');
   els.dashboard.classList.add(meta.theme);
 
   if (els.sidebarSportIcon) els.sidebarSportIcon.textContent = meta.icon;
   if (els.sidebarLeagueName) els.sidebarLeagueName.textContent = meta.league;
   if (els.sidebarSeason) els.sidebarSeason.textContent = state.season;
-  if (els.sidebarTeamCount) els.sidebarTeamCount.textContent = `${data.standings.length} equipos`;
+  if (els.sidebarSportContext) els.sidebarSportContext.textContent = `${meta.label} · ${meta.country}`;
+  if (els.sidebarTeamCount) {
+    const countLabel = state.sport === 'f1' ? 'pilotos' : 'equipos';
+    const total = state.sport === 'f1' ? data.drivers?.length ?? 0 : data.standings?.length ?? 0;
+    els.sidebarTeamCount.textContent = `${total} ${countLabel}`;
+  }
   if (els.breadcrumbLeague) els.breadcrumbLeague.textContent = meta.league;
   if (els.dashboardTitle) els.dashboardTitle.textContent = VIEWS[state.view]?.label ?? 'Resumen';
 
@@ -633,14 +682,21 @@ const renderDashboard = () => {
 const renderView = () => {
   if (!state.data) return;
 
-  const renderers = {
-    overview: renderOverview,
-    standings: renderStandings,
-    results: renderResults,
-    leaders: renderLeaders
-  };
+  const renderers = state.sport === 'f1'
+    ? {
+        overview: renderF1Overview,
+        standings: renderF1Standings,
+        results: renderF1Results,
+        comparator: renderF1Comparator
+      }
+    : {
+        overview: renderOverview,
+        standings: renderStandings,
+        results: renderResults,
+        leaders: renderLeaders
+      };
 
-  const renderer = renderers[state.view] ?? renderOverview;
+  const renderer = renderers[state.view] ?? renderers.overview;
   els.content.innerHTML = renderer(state.data);
   els.content.classList.remove('fade-up');
   void els.content.offsetWidth;
@@ -1332,6 +1388,723 @@ const renderResults = (data) => {
 };
 
 /* ========================================================================== */
+/* 7.1. Fórmula 1                                                             */
+/* ========================================================================== */
+
+const f1StatusInfo = (row) => F1_STATUS_CODES[row?.statusCode] ?? F1_STATUS_CODES.FIN;
+
+const f1StatusBadge = (row) => {
+  const info = f1StatusInfo(row);
+  const raw = String(row?.status ?? '').trim();
+  const detail = raw && raw.toLowerCase() !== 'finished' ? raw : info.name;
+  return `<span class="f1-status ${info.className}" title="${escapeHtml(detail)}">${info.label}</span>`;
+};
+
+const f1LegendMarkup = () => `
+  <div class="f1-legend">
+    ${F1_STATUS_LEGEND
+      .map(
+        (item) => `<span class="f1-legend-item" title="${escapeHtml(item.description)}"><strong>${escapeHtml(item.label)}</strong>${escapeHtml(item.description)}</span>`
+      )
+      .join('')}
+  </div>`;
+
+const f1Code = (row, size = '') =>
+  `<span class="f1-code${size ? ` ${size}` : ''}">${escapeHtml(row?.code ?? 'DRV')}</span>`;
+
+const f1DriverCell = (row) => `
+  <div class="f1-driver-cell">
+    ${teamBadge(row.team, 'team-badge-sm')}
+    ${f1Code(row)}
+    <div class="min-w-0">
+      <p class="f1-driver-name">${escapeHtml(row.name)}</p>
+      <p class="f1-driver-team">${escapeHtml(row.team || 'Sin escudería')}</p>
+    </div>
+    ${row.fastestLapRank === 1 ? '<span class="f1-fastest" title="Vuelta rápida">VR</span>' : ''}
+  </div>`;
+
+const f1PositionLabel = (row) => {
+  if (row?.statusCode === 'NC' && !row.position) return 'NC';
+  if (row?.position > 0) return number(row.position);
+  if (row?.positionText && /^\d+$/.test(String(row.positionText))) return String(row.positionText);
+  return '—';
+};
+
+const f1TimeLabel = (row) => {
+  if (row.statusCode === 'FIN') {
+    if (row.time) return row.time;
+    if (row.status && !/^finished$/i.test(row.status)) return row.status;
+    return '—';
+  }
+  if (row.statusCode === 'DNF') return row.status || 'Abandono';
+  if (row.statusCode === 'DNS') return 'No tomó la salida';
+  if (row.statusCode === 'DQ') return 'Descalificado';
+  if (row.statusCode === 'NC') return 'No clasificado';
+  return row.status || '—';
+};
+
+const f1SortResults = (results) =>
+  [...(results ?? [])].sort((a, b) => {
+    const aPos = Number(a.position) > 0 ? Number(a.position) : 999;
+    const bPos = Number(b.position) > 0 ? Number(b.position) : 999;
+    if (aPos !== bPos) return aPos - bPos;
+    return String(a.statusCode).localeCompare(String(b.statusCode));
+  });
+
+const f1RaceTable = (race) => {
+  const rows = f1SortResults(race.results);
+
+  return `
+    <div class="table-scroll">
+      <table class="stats-table f1-result-table">
+        <thead>
+          <tr>
+            <th class="text-left">Pos</th>
+            <th class="text-left">Piloto</th>
+            <th class="text-left">Escudería</th>
+            <th>Grid</th>
+            <th>Vueltas</th>
+            <th class="text-left">Tiempo / Estado</th>
+            <th>Pts</th>
+            <th class="text-left">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows
+            .map(
+              (row) => `
+              <tr class="${row.statusCode === 'DNF' ? 'f1-row-dnf' : ''}">
+                <td class="pos-cell"><span class="pos-badge">${escapeHtml(f1PositionLabel(row))}</span></td>
+                <td class="text-left">${f1DriverCell(row)}</td>
+                <td class="text-left">
+                  <div class="team-cell">${teamBadge(row.team, 'team-badge-sm')}<span class="team-name">${escapeHtml(row.team || '—')}</span></div>
+                </td>
+                <td class="num-muted">${row.statusCode === 'DNS' ? '—' : row.grid === 0 ? 'PL' : number(row.grid)}</td>
+                <td class="num-muted">${number(row.laps)}</td>
+                <td class="text-left f1-time-cell" title="${escapeHtml(row.status ?? '')}">${escapeHtml(f1TimeLabel(row))}</td>
+                <td class="num-strong">${number(row.points, Number(row.points) % 1 ? 1 : 0)}</td>
+                <td class="text-left">${f1StatusBadge(row)}</td>
+              </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>
+    </div>`;
+};
+
+const f1Podium = (race, compact = false) => {
+  const podium = f1SortResults(race.results)
+    .filter((row) => row.statusCode === 'FIN' && row.position > 0 && row.position <= 3)
+    .slice(0, 3);
+
+  if (!podium.length) return '';
+
+  return `
+    <div class="f1-podium${compact ? ' is-compact' : ''}">
+      ${podium
+        .map(
+          (row) => `
+          <div class="f1-podium-item">
+            <span class="f1-podium-place">${row.position}</span>
+            ${f1Code(row)}
+            <div class="min-w-0">
+              <p class="f1-podium-name">${escapeHtml(row.name)}</p>
+              <p class="f1-podium-team">${escapeHtml(row.team || '—')}</p>
+            </div>
+            <span class="f1-podium-points">${number(row.points)} pts</span>
+          </div>`
+        )
+        .join('')}
+    </div>`;
+};
+
+const f1RaceCard = (race) => `
+  <article
+    class="panel f1-race-card fade-up"
+    data-race-key="${escapeHtml(race.id)}"
+    role="button"
+    tabindex="0"
+    aria-haspopup="dialog"
+    aria-label="Abrir ficha del ${escapeHtml(race.name)}"
+  >
+    <header class="f1-race-head">
+      <span class="f1-round">R${number(race.round)}</span>
+      <div class="min-w-0">
+        <p class="panel-title">${escapeHtml(race.name)}</p>
+        <p class="panel-subtitle">${escapeHtml(race.circuit || 'Circuito por confirmar')} · ${escapeHtml(race.country || '—')} · ${escapeHtml(formatDate(race.date))}</p>
+      </div>
+      <span class="f1-open-hint">Ver ficha ${icon('arrow', 'h-2.5 w-2.5')}</span>
+    </header>
+    <div class="f1-race-meta">
+      <span>${icon('trophy', 'h-3 w-3')} Ganador: <strong>${escapeHtml(race.winner ?? '—')}</strong></span>
+      <span>${icon('clock', 'h-3 w-3')} VR: <strong>${escapeHtml(race.fastestLap?.name ?? 'No registrada')}</strong>${race.fastestLap?.time ? ` · ${escapeHtml(race.fastestLap.time)}` : ''}</span>
+      <span>${number(race.laps)} vueltas</span>
+      ${race.openF1?.sessionKey ? '<span class="f1-openf1">OpenF1</span>' : ''}
+    </div>
+    ${f1Podium(race, true)}
+    ${f1RaceTable(race)}
+  </article>`;
+
+const f1TopList = (rows, type = 'driver') => {
+  const max = Math.max(...rows.map((row) => Number(row.points) || 0), 1);
+  return `
+    <div class="f1-top-list">
+      ${rows
+        .slice(0, 5)
+        .map((row, index) => `
+          <div class="f1-top-row">
+            <span class="f1-top-pos">${String(index + 1).padStart(2, '0')}</span>
+            ${type === 'driver' ? f1Code(row) : teamBadge(row.team)}
+            <div class="min-w-0 f1-top-info">
+              <p class="f1-top-name">${escapeHtml(type === 'driver' ? row.name : row.team)}</p>
+              <p class="f1-top-team">${escapeHtml(type === 'driver' ? row.team : `${row.wins ?? 0} victorias`)}</p>
+              <span class="leader-bar"><span class="leader-bar-fill" style="width:${Math.max(6, ((Number(row.points) || 0) / max) * 100).toFixed(1)}%"></span></span>
+            </div>
+            <span class="f1-top-points">${number(row.points)}<small>pts</small></span>
+          </div>`)
+        .join('')}
+    </div>`;
+};
+
+const renderF1Overview = (data) => {
+  const meta = SPORTS.f1;
+  const champion = data.drivers?.[0] ?? null;
+  const teamChampion = data.constructors?.[0] ?? null;
+  const latest = data.races?.at(-1) ?? null;
+  const updates = data.meta?.fetchedAt ?? data.meta?.updatedAt;
+
+  return `
+    <div class="space-y-5">
+      <section class="hero-panel f1-hero fade-up">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div class="min-w-0">
+            <div class="eyebrow-row">
+              <span class="eyebrow">${escapeHtml(meta.league)}</span>
+              <span class="eyebrow-plain">${escapeHtml(state.season)}</span>
+            </div>
+            <h2 class="hero-title mt-4">${champion ? escapeHtml(champion.name) : 'Campeón por confirmar'}</h2>
+            <p class="hero-copy">${champion ? `${escapeHtml(champion.team)} · ${number(champion.points, 1)} puntos · ${number(champion.wins)} victorias` : 'Sin datos de pilotos para esta temporada.'}</p>
+            <div class="hero-chips">
+              <span class="hero-chip"><span class="text-slate-500">Podios</span><span class="font-semibold text-slate-200">${champion ? number(champion.podiums) : '—'}</span></span>
+              <span class="hero-chip"><span class="text-slate-500">Poles</span><span class="font-semibold text-slate-200">${champion ? number(champion.poles) : '—'}</span></span>
+              <span class="hero-chip"><span class="text-slate-500">Carreras</span><span class="font-semibold text-slate-200">${number(data.races?.length ?? 0)}</span></span>
+              <span class="hero-chip"><span class="text-slate-500">Pilotos</span><span class="font-semibold text-slate-200">${number(data.drivers?.length ?? 0)}</span></span>
+            </div>
+          </div>
+          <div class="champion-card f1-champion-card">
+            <p class="champion-label">Campeón de pilotos</p>
+            <div class="mt-3 flex items-center justify-center">${champion ? f1Code(champion, 'f1-code-xl') : ''}</div>
+            <p class="mt-2 font-display text-2xl font-bold tracking-tight text-white">${champion ? number(champion.points, 1) : '—'}</p>
+            <p class="champion-meta">puntos ${champion ? `· ${escapeHtml(champion.team)}` : ''}</p>
+            <div class="mt-4 flex items-center justify-center gap-2 text-[10px] text-slate-500">
+              ${icon('trophy', 'h-3.5 w-3.5')}
+              Temporada ${escapeHtml(state.season)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        ${metricCard({
+          iconName: 'trophy',
+          label: 'Campeón',
+          value: champion?.name ?? '—',
+          foot: champion ? `${number(champion.points, 1)} pts · ${number(champion.wins)} victorias` : 'Sin datos'
+        })}
+        ${metricCard({
+          iconName: 'users',
+          label: 'Escudería campeona',
+          value: teamChampion?.team ?? '—',
+          foot: teamChampion ? `${number(teamChampion.points, 1)} pts · ${number(teamChampion.wins)} victorias` : 'Sin datos'
+        })}
+        ${metricCard({
+          iconName: 'calendar',
+          label: 'Carreras',
+          value: number(data.races?.length ?? 0),
+          foot: latest ? `Última: ${latest.name}` : 'Calendario no disponible'
+        })}
+        ${metricCard({
+          iconName: 'target',
+          label: 'Vueltas rápidas',
+          value: number(data.meta?.fastestLaps ?? 0),
+          foot: `Registradas en ${number(data.races?.length ?? 0)} carreras`
+        })}
+      </section>
+
+      <section class="grid gap-5 lg:grid-cols-2">
+        <article class="panel fade-up">
+          <header class="panel-header">
+            <div>
+              <p class="panel-title">Top 5 pilotos</p>
+              <p class="panel-subtitle">Campeonato de pilotos · ${escapeHtml(state.season)}</p>
+            </div>
+            <button type="button" class="panel-link" data-view="standings">Ver clasificación ${icon('arrow', 'h-2.5 w-2.5')}</button>
+          </header>
+          <div class="mt-2">${f1TopList(data.drivers ?? [], 'driver')}</div>
+        </article>
+        <article class="panel fade-up" style="animation-delay:80ms">
+          <header class="panel-header">
+            <div>
+              <p class="panel-title">Top 5 escuderías</p>
+              <p class="panel-subtitle">Campeonato de constructores · ${escapeHtml(state.season)}</p>
+            </div>
+            <button type="button" class="panel-link" data-view="standings">Ver clasificación ${icon('arrow', 'h-2.5 w-2.5')}</button>
+          </header>
+          <div class="mt-2">${f1TopList(data.constructors ?? [], 'team')}</div>
+        </article>
+      </section>
+
+      ${
+        latest
+          ? `<section class="panel fade-up" style="animation-delay:120ms">
+              <header class="panel-header">
+                <div>
+                  <p class="panel-title">Última carrera · ${escapeHtml(latest.name)}</p>
+                  <p class="panel-subtitle">${escapeHtml(latest.circuit)} · ${escapeHtml(formatDate(latest.date))} · ganador ${escapeHtml(latest.winner ?? '—')}</p>
+                </div>
+                <button type="button" class="panel-link" data-race-key="${escapeHtml(latest.id)}">Abrir ficha ${icon('arrow', 'h-2.5 w-2.5')}</button>
+              </header>
+              ${f1Podium(latest, true)}
+              <div class="f1-race-meta mt-3">
+                <span>${icon('clock', 'h-3 w-3')} Vuelta rápida: <strong>${escapeHtml(latest.fastestLap?.name ?? 'No registrada')}</strong></span>
+                <span>${number(latest.laps)} vueltas</span>
+                <span>${latest.results?.length ?? 0} clasificados</span>
+              </div>
+            </section>`
+          : ''
+      }
+
+      <section class="panel fade-up">
+        <header class="panel-header">
+          <div>
+            <p class="panel-title">Cómo leer los estados</p>
+            <p class="panel-subtitle">Normalización común para todas las temporadas y fuentes</p>
+          </div>
+          <span class="source-badge ${sourceColor(data)}"><span class="status-dot status-dot-sm"></span>${escapeHtml(sourceLabel(data))}</span>
+        </header>
+        ${f1LegendMarkup()}
+        <p class="mt-3 text-[11px] text-slate-500">Fuente principal: ${escapeHtml(data.meta?.provider ?? 'Jolpica F1 API')} · actualizado ${escapeHtml(formatUpdated(updates))}</p>
+      </section>
+    </div>`;
+};
+
+const f1DriverTable = (drivers) => `
+  <div class="table-scroll">
+    <table class="stats-table f1-standings-table">
+      <thead>
+        <tr>
+          <th class="text-left">#</th>
+          <th class="text-left">Piloto</th>
+          <th class="text-left">Escudería</th>
+          <th>Pts</th>
+          <th>V</th>
+          <th>Pod</th>
+          <th>Pole</th>
+          <th>VR</th>
+          <th>Sal</th>
+          <th>DNF</th>
+          <th>Media</th>
+          <th>Mejor</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${drivers
+          .map(
+            (row) => `
+            <tr>
+              <td class="pos-cell"><span class="pos-badge">${escapeHtml(row.positionText ?? row.position ?? '—')}</span></td>
+              <td class="text-left">${f1DriverCell(row)}</td>
+              <td class="text-left"><div class="team-cell">${teamBadge(row.team, 'team-badge-sm')}<span class="team-name">${escapeHtml(row.team || '—')}</span></div></td>
+              <td class="num-strong text-[0.82rem] text-white">${number(row.points, Number(row.points) % 1 ? 1 : 0)}</td>
+              <td>${number(row.wins)}</td>
+              <td>${number(row.podiums)}</td>
+              <td>${number(row.poles)}</td>
+              <td>${number(row.fastestLaps)}</td>
+              <td>${number(row.starts)}</td>
+              <td>${number(row.dnfs)}</td>
+              <td>${row.avgFinish == null ? '—' : decimal(row.avgFinish, 2)}</td>
+              <td>${row.bestFinish == null ? '—' : `P${row.bestFinish}`}</td>
+            </tr>`
+          )
+          .join('')}
+      </tbody>
+    </table>
+  </div>`;
+
+const f1ConstructorTable = (constructors) => `
+  <div class="table-scroll">
+    <table class="stats-table f1-standings-table">
+      <thead>
+        <tr>
+          <th class="text-left">#</th>
+          <th class="text-left">Escudería</th>
+          <th>Pts</th>
+          <th>V</th>
+          <th>Pod</th>
+          <th>Pole</th>
+          <th>VR</th>
+          <th>Sal</th>
+          <th>DNF</th>
+          <th>DNS</th>
+          <th>DQ</th>
+          <th>NC</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${constructors
+          .map(
+            (row) => `
+            <tr>
+              <td class="pos-cell"><span class="pos-badge">${escapeHtml(row.positionText ?? row.position ?? '—')}</span></td>
+              <td class="text-left"><div class="team-cell">${teamBadge(row.team)}<div><p class="team-name">${escapeHtml(row.team)}</p><p class="f1-driver-team">${escapeHtml(row.nationality || '—')}</p></div></div></td>
+              <td class="num-strong text-[0.82rem] text-white">${number(row.points, Number(row.points) % 1 ? 1 : 0)}</td>
+              <td>${number(row.wins)}</td>
+              <td>${number(row.podiums)}</td>
+              <td>${number(row.poles)}</td>
+              <td>${number(row.fastestLaps)}</td>
+              <td>${number(row.starts)}</td>
+              <td>${number(row.dnfs)}</td>
+              <td>${number(row.dns)}</td>
+              <td>${number(row.dq)}</td>
+              <td>${number(row.nc)}</td>
+            </tr>`
+          )
+          .join('')}
+      </tbody>
+    </table>
+  </div>`;
+
+const renderF1Standings = (data) => {
+  const meta = SPORTS.f1;
+  const drivers = data.drivers ?? [];
+  const constructors = data.constructors ?? [];
+  const champion = drivers[0] ?? null;
+
+  return `
+    <div class="space-y-5">
+      <section class="panel fade-up">
+        <header class="panel-header flex-col gap-3 sm:flex-row sm:items-center">
+          <div>
+            <p class="panel-title">Campeonato de pilotos · ${escapeHtml(state.season)}</p>
+            <p class="panel-subtitle">${drivers.length} pilotos · ${data.races?.length ?? 0} carreras · ${escapeHtml(meta.league)}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="source-badge ${sourceColor(data)}"><span class="status-dot status-dot-sm"></span>${escapeHtml(sourceLabel(data))}</span>
+            ${champion ? `<span class="f1-leader-chip">${f1Code(champion)} ${escapeHtml(champion.name)} · ${number(champion.points, 1)} pts</span>` : ''}
+          </div>
+        </header>
+        <div class="mt-3">${f1DriverTable(drivers)}</div>
+        <div class="legend-row">
+          <span class="legend-item">Media = posición media en carreras finalizadas</span>
+          <span class="legend-item ml-auto text-slate-600">Actualizado: ${escapeHtml(formatUpdated(data.meta?.fetchedAt ?? data.meta?.updatedAt))}</span>
+        </div>
+      </section>
+
+      <section class="panel fade-up" style="animation-delay:80ms">
+        <header class="panel-header flex-col gap-3 sm:flex-row sm:items-center">
+          <div>
+            <p class="panel-title">Campeonato de constructores · ${escapeHtml(state.season)}</p>
+            <p class="panel-subtitle">Puntos, victorias, podios y fiabilidad por escudería</p>
+          </div>
+          <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] text-slate-400">${constructors.length} equipos</span>
+        </header>
+        <div class="mt-3">${f1ConstructorTable(constructors)}</div>
+        ${
+          constructors.length
+            ? ''
+            : `<div class="empty-state py-8"><p class="text-sm font-semibold text-slate-200">Sin clasificación de constructores</p><p class="mt-1 text-xs text-slate-500">En 1950–1957 no existía campeonato oficial de constructores; se muestran datos derivados cuando están disponibles.</p></div>`
+        }
+      </section>
+
+      <section class="panel fade-up">
+        <header class="panel-header">
+          <div>
+            <p class="panel-title">Estados de carrera</p>
+            <p class="panel-subtitle">Normalizados a partir del status original de Jolpica</p>
+          </div>
+        </header>
+        ${f1LegendMarkup()}
+      </section>
+    </div>`;
+};
+
+const renderF1Results = (data) => {
+  const meta = SPORTS.f1;
+  const races = [...(data.races ?? [])].sort((a, b) => Number(a.round) - Number(b.round));
+  const totalRows = races.reduce((sum, race) => sum + (race.results?.length ?? 0), 0);
+
+  return `
+    <div class="space-y-5">
+      <section class="panel fade-up">
+        <header class="panel-header flex-col gap-3 sm:flex-row sm:items-center">
+          <div>
+            <p class="panel-title">Carreras y resultados · ${escapeHtml(state.season)}</p>
+            <p class="panel-subtitle">${escapeHtml(meta.league)} · ${races.length} carreras · ${totalRows} pilotos clasificados</p>
+          </div>
+          <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] text-slate-400">${races.length} GP</span>
+        </header>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          ${metricCard({ iconName: 'calendar', label: 'Carreras', value: number(races.length), foot: `Rondas 1–${races.length}` })}
+          ${metricCard({ iconName: 'flag', label: 'Ganadores distintos', value: number(new Set(races.map((race) => race.results?.find((row) => row.statusCode === 'FIN' && row.position === 1)?.driverId).filter(Boolean)).size), foot: 'Pilotos que han ganado' })}
+          ${metricCard({ iconName: 'target', label: 'Vueltas rápidas', value: number(data.meta?.fastestLaps ?? 0), foot: 'Carreras con registro' })}
+          ${metricCard({ iconName: 'chart', label: 'Media de pilotos', value: races.length ? decimal(totalRows / races.length, 1) : '0', foot: 'Por carrera' })}
+        </div>
+        <div class="mt-4">${f1LegendMarkup()}</div>
+      </section>
+
+      ${
+        races.length
+          ? races.map((race) => f1RaceCard(race)).join('')
+          : `<section class="panel"><div class="empty-state"><span class="empty-state-icon">${icon('calendar', 'h-6 w-6')}</span><p class="mt-4 text-sm font-semibold text-slate-200">No hay carreras disponibles</p><p class="mt-1 text-xs text-slate-500">Prueba con otra temporada.</p></div></section>`
+      }
+    </div>`;
+};
+
+const f1CompareStat = ({ label, a, b, format = number, bar = true, lowerBetter = false }) => {
+  const aValue = Number(a) || 0;
+  const bValue = Number(b) || 0;
+  const max = Math.max(aValue, bValue, 1);
+  const aWidth = Math.max(3, (aValue / max) * 100);
+  const bWidth = Math.max(3, (bValue / max) * 100);
+  const aBetter = lowerBetter ? aValue < bValue : aValue > bValue;
+  const bBetter = lowerBetter ? bValue < aValue : bValue > aValue;
+
+  return `
+    <div class="f1-compare-row">
+      <div class="f1-compare-side is-left ${aBetter ? 'is-better' : ''}">
+        <span class="f1-compare-value">${escapeHtml(format(aValue))}</span>
+        ${bar ? `<span class="f1-compare-bar"><span style="width:${aWidth.toFixed(1)}%"></span></span>` : ''}
+      </div>
+      <div class="f1-compare-label">${escapeHtml(label)}</div>
+      <div class="f1-compare-side is-right ${bBetter ? 'is-better' : ''}">
+        <span class="f1-compare-value">${escapeHtml(format(bValue))}</span>
+        ${bar ? `<span class="f1-compare-bar"><span style="width:${bWidth.toFixed(1)}%"></span></span>` : ''}
+      </div>
+    </div>`;
+};
+
+const f1CompareDriverData = (data, driverId) =>
+  (data.drivers ?? []).find((driver) => driver.driverId === driverId) ?? null;
+
+const renderF1Comparison = (data, aId, bId) => {
+  const a = f1CompareDriverData(data, aId);
+  const b = f1CompareDriverData(data, bId);
+
+  if (!a || !b) {
+    return `<div class="empty-state py-8"><p class="text-sm font-semibold text-slate-200">Selecciona dos pilotos</p><p class="mt-1 text-xs text-slate-500">Necesitas dos pilotos con datos en esta temporada.</p></div>`;
+  }
+
+  return `
+    <div class="f1-compare-head">
+      <article class="f1-compare-driver">
+        ${teamBadge(a.team, 'team-badge-sm')}
+        ${f1Code(a, 'f1-code-lg')}
+        <h3 class="f1-compare-name">${escapeHtml(a.name)}</h3>
+        <p class="f1-compare-team">${escapeHtml(a.teams?.join(' · ') || a.team || '—')}</p>
+        <span class="f1-compare-rank">P${escapeHtml(a.positionText ?? a.position ?? '—')} · ${number(a.points, 1)} pts</span>
+      </article>
+      <div class="f1-compare-vs">VS</div>
+      <article class="f1-compare-driver">
+        ${teamBadge(b.team, 'team-badge-sm')}
+        ${f1Code(b, 'f1-code-lg')}
+        <h3 class="f1-compare-name">${escapeHtml(b.name)}</h3>
+        <p class="f1-compare-team">${escapeHtml(b.teams?.join(' · ') || b.team || '—')}</p>
+        <span class="f1-compare-rank">P${escapeHtml(b.positionText ?? b.position ?? '—')} · ${number(b.points, 1)} pts</span>
+      </article>
+    </div>
+    <div class="f1-compare-stats">
+      ${f1CompareStat({ label: 'Posición final', a: a.position, b: b.position, format: (value) => (value ? `P${value}` : '—'), bar: false, lowerBetter: true })}
+      ${f1CompareStat({ label: 'Puntos', a: a.points, b: b.points, format: (value) => decimal(value, 1) })}
+      ${f1CompareStat({ label: 'Victorias', a: a.wins, b: b.wins })}
+      ${f1CompareStat({ label: 'Podios', a: a.podiums, b: b.podiums })}
+      ${f1CompareStat({ label: 'Poles', a: a.poles, b: b.poles })}
+      ${f1CompareStat({ label: 'Vueltas rápidas', a: a.fastestLaps, b: b.fastestLaps })}
+      ${f1CompareStat({ label: 'Salidas', a: a.starts, b: b.starts })}
+      ${f1CompareStat({ label: 'Finalizadas', a: a.finishes, b: b.finishes })}
+      ${f1CompareStat({ label: 'Abandonos (DNF)', a: a.dnfs, b: b.dnfs, bar: false, lowerBetter: true })}
+      ${f1CompareStat({ label: 'DNS', a: a.dns, b: b.dns, bar: false, lowerBetter: true })}
+      ${f1CompareStat({ label: 'Descalificaciones', a: a.dq, b: b.dq, bar: false, lowerBetter: true })}
+      ${f1CompareStat({ label: 'No clasificados', a: a.nc, b: b.nc, bar: false, lowerBetter: true })}
+      ${f1CompareStat({ label: 'Media de llegada', a: a.avgFinish ?? 0, b: b.avgFinish ?? 0, format: (value) => (value ? decimal(value, 2) : '—'), bar: false, lowerBetter: true })}
+      ${f1CompareStat({ label: 'Mejor resultado', a: a.bestFinish ?? 0, b: b.bestFinish ?? 0, format: (value) => (value ? `P${value}` : '—'), bar: false, lowerBetter: true })}
+    </div>
+    <p class="mt-3 text-[10px] text-slate-600">Las barras comparan el valor mayor de cada fila. La media y el mejor resultado son referencias de contexto y no determinan el orden del campeonato.</p>`;
+};
+
+const renderF1Comparator = (data) => {
+  const drivers = data.drivers ?? [];
+  if (drivers.length < 2) {
+    return `<section class="panel"><div class="empty-state"><p class="text-sm font-semibold text-slate-200">Comparador no disponible</p><p class="mt-1 text-xs text-slate-500">Esta temporada no tiene al menos dos pilotos con datos.</p></div></section>`;
+  }
+
+  if (!f1CompareDriverData(data, state.f1Compare.a)) state.f1Compare.a = drivers[0].driverId;
+  if (!f1CompareDriverData(data, state.f1Compare.b) || state.f1Compare.b === state.f1Compare.a) {
+    state.f1Compare.b = drivers.find((driver) => driver.driverId !== state.f1Compare.a)?.driverId ?? drivers[1].driverId;
+  }
+
+  const options = (selected) => drivers
+    .map((driver) => `<option value="${escapeHtml(driver.driverId)}" ${driver.driverId === selected ? 'selected' : ''}>${escapeHtml(driver.name)} · ${escapeHtml(driver.team || driver.code)}</option>`)
+    .join('');
+
+  return `
+    <div class="space-y-5">
+      <section class="panel fade-up f1-compare-panel">
+        <header class="panel-header flex-col gap-3 sm:flex-row sm:items-center">
+          <div>
+            <p class="panel-title">Comparador de pilotos · ${escapeHtml(state.season)}</p>
+            <p class="panel-subtitle">Compara dos pilotos de la misma temporada con métricas normalizadas.</p>
+          </div>
+          <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] text-slate-400">Head-to-head</span>
+        </header>
+        <div class="f1-compare-selectors">
+          <label class="f1-select-label">
+            <span>Piloto A</span>
+            <select class="season-select" data-f1-driver="a">${options(state.f1Compare.a)}</select>
+          </label>
+          <span class="f1-compare-vs">VS</span>
+          <label class="f1-select-label">
+            <span>Piloto B</span>
+            <select class="season-select" data-f1-driver="b">${options(state.f1Compare.b)}</select>
+          </label>
+        </div>
+        <div id="f1-comparison" class="mt-5">${renderF1Comparison(data, state.f1Compare.a, state.f1Compare.b)}</div>
+      </section>
+      <section class="panel fade-up">
+        <header class="panel-header">
+          <div>
+            <p class="panel-title">Lectura rápida</p>
+            <p class="panel-subtitle">Estados y criterios del comparador</p>
+          </div>
+        </header>
+        ${f1LegendMarkup()}
+      </section>
+    </div>`;
+};
+
+const renderF1RaceModal = (race) => {
+  const meta = SPORTS.f1;
+
+  return `
+    <div class="match-modal-bar">
+      <div class="match-modal-eyebrow">
+        ${icon('flag', 'h-3 w-3')}
+        <span>${escapeHtml(meta.league)} · ${escapeHtml(state.season)} · Ronda ${number(race.round)}</span>
+      </div>
+      <button type="button" class="match-modal-close" data-action="close-match" aria-label="Cerrar ficha de la carrera">
+        ${icon('x', 'h-4 w-4')}
+      </button>
+    </div>
+    <h2 id="match-modal-title" class="sr-only">${escapeHtml(race.name)} · ${escapeHtml(state.season)}</h2>
+    <div class="match-detail f1-modal">
+      <div class="match-detail-hero f1-modal-hero">
+        <div>
+          <span class="f1-round">Ronda ${number(race.round)}</span>
+          <h3 class="f1-modal-title">${escapeHtml(race.name)}</h3>
+          <p class="hero-copy">${escapeHtml(race.circuit || 'Circuito por confirmar')} · ${escapeHtml(race.country || '—')} · ${escapeHtml(formatDate(race.date))}</p>
+          <div class="match-detail-chips">
+            <span class="match-detail-chip">${icon('trophy', 'h-2.5 w-2.5')} ${escapeHtml(race.winner ?? 'Sin ganador')}</span>
+            <span class="match-detail-chip">${number(race.laps)} vueltas</span>
+            <span class="match-detail-chip">${race.results?.length ?? 0} pilotos</span>
+            ${race.openF1?.sessionKey ? '<span class="match-detail-chip">OpenF1</span>' : ''}
+          </div>
+        </div>
+        <div class="f1-modal-winner">
+          <p class="champion-label">Ganador</p>
+          <p class="f1-modal-winner-name">${escapeHtml(race.winner ?? '—')}</p>
+          <p class="champion-meta">${escapeHtml(race.winningTeam ?? '—')}</p>
+        </div>
+      </div>
+      <section class="match-detail-section">
+        <div class="match-detail-heading">
+          <div>
+            <h3 class="match-detail-title">Podio</h3>
+            <p class="match-detail-subtitle">Primeros tres clasificados</p>
+          </div>
+        </div>
+        ${f1Podium(race)}
+      </section>
+      <section class="match-detail-section">
+        <div class="match-detail-heading">
+          <div>
+            <h3 class="match-detail-title">Vuelta rápida</h3>
+            <p class="match-detail-subtitle">Registro más rápido de la carrera, si la fuente lo conserva</p>
+          </div>
+        </div>
+        ${
+          race.fastestLap
+            ? `<div class="f1-fastest-card">
+                ${f1Code(race.fastestLap)}
+                <strong>${escapeHtml(race.fastestLap.name)}</strong>
+                <span>${escapeHtml(race.fastestLap.team || '—')}</span>
+                ${race.fastestLap.lap ? `<span>Vuelta ${number(race.fastestLap.lap)}</span>` : ''}
+                ${race.fastestLap.time ? `<span>${escapeHtml(race.fastestLap.time)}</span>` : ''}
+                ${race.fastestLap.avgSpeed ? `<span>${escapeHtml(race.fastestLap.avgSpeed)} km/h</span>` : ''}
+              </div>`
+            : `<p class="text-xs text-slate-500">La fuente no conserva la vuelta rápida de esta carrera.</p>`
+        }
+      </section>
+      <section class="match-detail-section">
+        <div class="match-detail-heading">
+          <div>
+            <h3 class="match-detail-title">Clasificación completa</h3>
+            <p class="match-detail-subtitle">Tiempo, estado, parrilla y puntos</p>
+          </div>
+        </div>
+        ${f1RaceTable(race)}
+      </section>
+      <section class="match-detail-section">
+        <div class="match-detail-heading">
+          <div>
+            <h3 class="match-detail-title">Estados</h3>
+            <p class="match-detail-subtitle">Normalización de la fuente</p>
+          </div>
+        </div>
+        ${f1LegendMarkup()}
+      </section>
+      <div class="match-detail-footer">
+        <span>Fuente: ${escapeHtml(meta.provider)} · datos normalizados por IberiaStats</span>
+        <span>${escapeHtml(meta.league)} ${escapeHtml(state.season)}</span>
+      </div>
+    </div>`;
+};
+
+const openF1RaceModal = (key) => {
+  const race = (state.data?.races ?? []).find((row) => String(row.id) === String(key));
+  if (!race) return;
+
+  activeMatchKey = key;
+  matchModalTrigger = document.activeElement;
+  matchRequestId += 1;
+  els.matchModal.classList.remove('hidden');
+  els.matchModal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  els.matchModalBody.innerHTML = renderF1RaceModal(race);
+
+  window.requestAnimationFrame(() => {
+    els.matchModal?.querySelector('[data-action="close-match"]')?.focus();
+  });
+};
+
+const updateF1Comparison = () => {
+  if (state.sport !== 'f1' || !state.data) return;
+  const aSelect = document.querySelector('[data-f1-driver="a"]');
+  const bSelect = document.querySelector('[data-f1-driver="b"]');
+  const target = document.querySelector('#f1-comparison');
+  if (!aSelect || !bSelect || !target) return;
+
+  let a = aSelect.value;
+  let b = bSelect.value;
+
+  if (a === b) {
+    b = (state.data.drivers ?? []).find((driver) => driver.driverId !== a)?.driverId ?? b;
+    bSelect.value = b;
+  }
+
+  state.f1Compare = { a, b };
+  target.innerHTML = renderF1Comparison(state.data, a, b);
+};
+
+/* ========================================================================== */
 /* 7.2. Estadísticas y líderes                                                */
 /* ========================================================================== */
 
@@ -1989,12 +2762,8 @@ const matchRecordLabel = (row, sport) => {
   return `${row.pos}º · ${number(row.won)}V${draws} · ${number(row.lost)}D`;
 };
 
-const teamLogoMarkup = (name, logo, size = 'team-logo-xl') => {
-  if (logo) {
-    return `<span class="${size} team-logo"><img src="${escapeHtml(logo)}" alt="Escudo de ${escapeHtml(name)}" loading="lazy" referrerpolicy="no-referrer"></span>`;
-  }
-  return teamBadge(name, size === 'team-logo-lg' ? 'team-badge-lg' : 'team-badge-xl');
-};
+/* teamBadge y teamLogoMarkup se importan de ./data/team-logos.js */
+
 
 const statCompareRow = ({ label, home, away, homeRaw, awayRaw, hint = '' }) => {
   const homeValue = Number(homeRaw) || 0;
@@ -2573,6 +3342,13 @@ const bindEvents = () => {
       return;
     }
 
+    const raceTrigger = event.target.closest('[data-race-key]');
+    if (raceTrigger) {
+      event.preventDefault();
+      openF1RaceModal(raceTrigger.dataset.raceKey);
+      return;
+    }
+
     const matchTrigger = event.target.closest('[data-match-key]');
     if (matchTrigger) {
       event.preventDefault();
@@ -2601,10 +3377,23 @@ const bindEvents = () => {
     }
 
     if (event.key !== 'Enter' && event.key !== ' ') return;
+
+    const raceTrigger = event.target.closest?.('[data-race-key]');
+    if (raceTrigger) {
+      event.preventDefault();
+      openF1RaceModal(raceTrigger.dataset.raceKey);
+      return;
+    }
+
     const matchTrigger = event.target.closest?.('[data-match-key]');
     if (!matchTrigger) return;
     event.preventDefault();
     openMatchModal(matchTrigger.dataset.matchKey);
+  });
+
+  document.addEventListener('change', (event) => {
+    if (!event.target.closest?.('[data-f1-driver]')) return;
+    updateF1Comparison();
   });
 
   window.addEventListener('hashchange', handleRoute);
