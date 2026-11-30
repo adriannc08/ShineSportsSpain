@@ -917,7 +917,7 @@ body {
 }
 
 .team-badge.has-team-logo {
-  background: #f8fafc;
+  background: var(--team-bg-color, transparent);
   padding: 3px;
   border-color: rgba(0, 0, 0, 0.18);
   color: #0f172a;
@@ -925,7 +925,7 @@ body {
 }
 
 .team-badge.has-team-logo[data-logo-bg="dark"] {
-  background: #0b1220;
+  background: var(--team-bg-color, #0b1220);
   border-color: #334155;
 }
 
@@ -941,11 +941,11 @@ body {
 }
 
 .team-logo.has-team-logo {
-  background: #f8fafc;
+  background: var(--team-bg-color, transparent);
 }
 
 .team-logo.has-team-logo[data-logo-bg="dark"] {
-  background: #0b1220;
+  background: var(--team-bg-color, #0b1220);
 }
 
 .team-logo.has-team-logo .team-logo-fallback {

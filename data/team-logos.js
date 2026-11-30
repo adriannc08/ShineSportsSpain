@@ -218,13 +218,129 @@ Object.entries(F1_EXTERNAL).forEach(([key, src]) => {
 
 const DARK_LOGOS = new Set(['mclaren', 'williams']);
 
+/**
+ * Colores oficiales de fondo por equipo/escudería.
+ * Si no hay color definido, se usa transparente (null).
+ */
+const TEAM_LOGO_BG_COLORS = {
+  // Fútbol (Liga EA Sports)
+  'fc-barcelona': '#a50044',
+  'real-madrid': '#ffffff',
+  'atletico-madrid': '#ee3034',
+  'real-sociedad': '#0055a4',
+  'villarreal': '#ffd423',
+  'real-betis': '#007142',
+  'osasuna': '#e60012',
+  'athletic-club': '#d00000',
+  'mallorca': '#0066cc',
+  'girona': '#e11b24',
+  'rayo-vallecano': '#ef6c00',
+  'sevilla': '#e70614',
+  'celta-vigo': '#1c5bb8',
+  'valencia': '#e70614',
+  'getafe': '#1e4e8a',
+  'almeria': '#004225',
+  'cadiz': '#0fb37d',
+  'valladolid': '#800000',
+  'espanyol': '#0033a0',
+  'elche': '#0072ce',
+  'alaves': '#004b9d',
+  'las-palmas': '#0066cc',
+  'granada': '#e60012',
+
+  // Baloncesto (Liga ACB)
+  'baskonia': '#0077c2',
+  'baxi-manresa': '#fec800',
+  'basquet-girona': '#e11b24',
+  'casademont-zaragoza': '#fec800',
+  'gran-canaria': '#0077c2',
+  'joventut-badalona': '#007d4c',
+  'lenovo-tenerife': '#0077c2',
+  'monbus-obradoiro': '#fec800',
+  'morabanc-andorra': '#ffffff',
+  'real-betis-baloncesto': '#007142',
+  'rio-breogan': '#e11b24',
+  'surne-bilbao-basket': '#ffd400',
+  'ucam-murcia': '#e70614',
+  'unicaja': '#ef6c00',
+  'valencia-basket': '#e70614',
+  'coviran-granada': '#e60012',
+  'fuenlabrada': '#0077c2',
+  'zunder-palencia': '#ffd400',
+
+  // Balonmano (Liga ASOBAL)
+  'fraikin-bm-granollers': '#e60012',
+  'bidasoa-irun': '#000000',
+  'bm-benidorm': '#e60012',
+  'logrono-la-rioja': '#e60012',
+  'ademar-leon': '#e60012',
+  'bm-cuenca': '#e60012',
+  'helvetia-anaitasuna': '#ffffff',
+  'bada-huesca': '#e60012',
+  'frigorificos-morrazo': '#e60012',
+  'angel-ximenez-puente-genil': '#e60012',
+  'bathco-torrelavega': '#e60012',
+  'nava': '#e60012',
+  'atletico-valladolid': '#e60012',
+  'cangas': '#e60012',
+  'sinfin': '#e60012',
+  'guadalajara': '#e60012',
+
+  // Fórmula 1
+  'mclaren': '#ff8700',
+  'mercedes': '#00d2be',
+  'ferrari': '#f00000',
+  'red-bull': '#0600ef',
+  'williams': '#005aff',
+  'aston-martin': '#006f62',
+  'alpine-f1-team': '#0090ff',
+  'haas-f1-team': '#ffffff',
+  'sauber': '#008000',
+  'rb-f1-team': '#0600ef',
+  'renault': '#fff000',
+  'lotus': '#007000',
+  'brabham': '#ff0000',
+  'tyrrell': '#008000',
+  'jordan': '#ff0000',
+  'alfa-romeo': '#8c0000',
+  'alphatauri': '#0600ef',
+  'brawn': '#ffffff',
+  'bmw-sauber': '#008000',
+  'caterham': '#008000',
+  'coloni': '#ff0000',
+  'cooper': '#008000',
+  'hesketh': '#ff0000',
+  'ligier': '#008000',
+  'marussia': '#ff0000',
+  'minardi': '#008000',
+  'osella': '#ff0000',
+  'pacific': '#008000',
+  'prost': '#ff0000',
+  'simtek': '#ff0000',
+  'stewart': '#008000',
+  'super-aguri': '#008000',
+  'vanwall': '#ff0000',
+  'virgin': '#008000',
+  'zackspeed': '#ff0000',
+  'porsche': '#008000',
+  'brm': '#008000',
+  'honda': '#ff0000'
+};
+
 const resolveTeamLogo = (name) => {
   const key = normalize(name);
   const alias = F1_ALIASES[key];
   const canonical = alias ?? key;
 
   const entry = CLUB_LOGOS.get(canonical);
-  if (entry) return { src: entry.src, kind: entry.kind, bg: DARK_LOGOS.has(canonical) ? 'dark' : entry.bg };
+  if (entry) {
+    return {
+      src: entry.src,
+      kind: entry.kind,
+      bg: DARK_LOGOS.has(canonical) ? 'dark' : entry.bg,
+      bgColor: TEAM_LOGO_BG_COLORS[canonical] ?? null
+    };
+  }
 
   let base = Object.keys(CLUB_FILES).find((candidate) => canonical === candidate || canonical.startsWith(`${candidate}-`));
   if (!base) {
@@ -233,7 +349,12 @@ const resolveTeamLogo = (name) => {
   }
   if (base) {
     const entry = CLUB_LOGOS.get(base);
-    return { src: entry.src, kind: entry.kind, bg: DARK_LOGOS.has(base) ? 'dark' : entry.bg };
+    return {
+      src: entry.src,
+      kind: entry.kind,
+      bg: DARK_LOGOS.has(base) ? 'dark' : entry.bg,
+      bgColor: TEAM_LOGO_BG_COLORS[base] ?? null
+    };
   }
   return null;
 };
@@ -249,11 +370,10 @@ const teamLogoMarkup = (name, logo, size = 'team-logo-xl') => {
 
   if (resolved) {
     const src = typeof resolved === 'string' ? resolved : resolved.src;
-    const badgeHue = teamHue(name);
-    const badgeBg = `hsl(${badgeHue},62%,42%)`;
+    const logoBg = resolved.bgColor ?? 'transparent';
     const attrs = typeof resolved === 'string'
       ? ` class="${size} team-logo" title="${title}"`
-      : ` class="${size} team-logo has-team-logo" data-logo-bg="${escapeHtml(resolved.bg)}" data-logo-kind="${escapeHtml(resolved.kind)}" title="${title}" style="background:${badgeBg}"`;
+      : ` class="${size} team-logo has-team-logo" data-logo-bg="${escapeHtml(resolved.bg)}" data-logo-kind="${escapeHtml(resolved.kind)}" title="${title}" style="--team-bg-color:${logoBg};background:${logoBg}"`;
     return `
       <span${attrs}>
         <img src="${escapeHtml(src)}" alt="" loading="lazy" referrerpolicy="no-referrer"
@@ -282,7 +402,8 @@ const teamBadge = (name, size = '') => {
   const bgColor = `hsl(${hue},62%,42%)`;
 
   if (logo) {
-    const attrs = ` class="team-badge has-team-logo${sizeClass}" data-logo-bg="${escapeHtml(logo.bg)}" data-logo-kind="${escapeHtml(logo.kind)}" title="${title}" style="background:${bgColor}"`;
+    const logoBg = logo.bgColor ?? 'transparent';
+    const attrs = ` class="team-badge has-team-logo${sizeClass}" data-logo-bg="${escapeHtml(logo.bg)}" data-logo-kind="${escapeHtml(logo.kind)}" title="${title}" style="--team-bg-color:${logoBg};background:${logoBg}"`;
     return `
       <span${attrs}>
         <img src="${escapeHtml(logo.src)}" alt="" loading="lazy" referrerpolicy="no-referrer"
