@@ -1897,12 +1897,25 @@ const f1CompareConstructorData = (data, constructorName) => {
     const values = drivers.map((d) => Number(d[key]) || 0).filter((v) => v > 0);
     return values.length ? values.reduce((sum, v) => sum + v, 0) / values.length : 0;
   };
+
+  const constructorPoints = {};
+  for (const driver of data.drivers ?? []) {
+    if (!driver.team) continue;
+    constructorPoints[driver.team] = (constructorPoints[driver.team] || 0) + (Number(driver.points) || 0);
+  }
+  const sortedConstructors = Object.entries(constructorPoints)
+    .sort(([, aPoints], [, bPoints]) => bPoints - aPoints);
+  const positionMap = {};
+  sortedConstructors.forEach(([team], index) => {
+    positionMap[team] = index + 1;
+  });
+
   const bestFinish = Math.min(...drivers.map((d) => Number(d.bestFinish) || 999));
   const bestFinishValue = bestFinish === 999 ? 0 : bestFinish;
 
   return {
     name: constructorName,
-    position: bestFinishValue,
+    position: positionMap[constructorName] ?? 0,
     points: aggregate('points'),
     wins: aggregate('wins'),
     podiums: aggregate('podiums'),
