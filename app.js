@@ -63,7 +63,7 @@ const state = {
   activeKey: null,
   requestId: 0,
   loading: false,
-  f1Compare: { a: null, b: null }
+  f1Compare: { a: null, b: null, mode: 'drivers' }
 };
 
 const notifiedKeys = new Set();
@@ -515,7 +515,7 @@ const loadDataset = async (sport, season, view = 'overview') => {
   state.view = view;
   state.activeKey = `${sport}:${season}`;
   state.data = null;
-  state.f1Compare = { a: null, b: null };
+  state.f1Compare = { a: null, b: null, mode: 'drivers' };
 
   setLoading(true, sport, season);
 
@@ -1886,30 +1886,88 @@ const f1CompareStat = ({ label, a, b, format = number, bar = true, lowerBetter =
 const f1CompareDriverData = (data, driverId) =>
   (data.drivers ?? []).find((driver) => driver.driverId === driverId) ?? null;
 
-const renderF1Comparison = (data, aId, bId) => {
-  const a = f1CompareDriverData(data, aId);
-  const b = f1CompareDriverData(data, bId);
+const f1CompareConstructorData = (data, constructorName) => {
+  const drivers = (data.drivers ?? []).filter(
+    (driver) => driver.team === constructorName
+  );
+  if (drivers.length === 0) return null;
+
+  const aggregate = (key) => drivers.reduce((sum, d) => sum + (Number(d[key]) || 0), 0);
+  const avg = (key) => {
+    const values = drivers.map((d) => Number(d[key]) || 0).filter((v) => v > 0);
+    return values.length ? values.reduce((sum, v) => sum + v, 0) / values.length : 0;
+  };
+  const bestFinish = Math.min(...drivers.map((d) => Number(d.bestFinish) || 999));
+  const bestFinishValue = bestFinish === 999 ? 0 : bestFinish;
+
+  return {
+    name: constructorName,
+    position: bestFinishValue,
+    points: aggregate('points'),
+    wins: aggregate('wins'),
+    podiums: aggregate('podiums'),
+    poles: aggregate('poles'),
+    fastestLaps: aggregate('fastestLaps'),
+    starts: aggregate('starts'),
+    finishes: aggregate('finishes'),
+    dnfs: aggregate('dnfs'),
+    dns: aggregate('dns'),
+    dq: aggregate('dq'),
+    nc: aggregate('nc'),
+    avgFinish: avg('avgFinish'),
+    bestFinish: bestFinishValue,
+    driverCount: drivers.length,
+    drivers: drivers.map((d) => d.name).join(', ')
+  };
+};
+
+const renderF1Comparison = (data, aId, bId, mode = 'drivers') => {
+  let a, b;
+  if (mode === 'constructors') {
+    a = f1CompareConstructorData(data, aId);
+    b = f1CompareConstructorData(data, bId);
+  } else {
+    a = f1CompareDriverData(data, aId);
+    b = f1CompareDriverData(data, bId);
+  }
 
   if (!a || !b) {
-    return `<div class="empty-state py-8"><p class="text-sm font-semibold text-slate-200">Selecciona dos pilotos</p><p class="mt-1 text-xs text-slate-500">Necesitas dos pilotos con datos en esta temporada.</p></div>`;
+    const singular = mode === 'constructors' ? 'escudería' : 'piloto';
+    return `<div class="empty-state py-8"><p class="text-sm font-semibold text-slate-200">Selecciona dos ${singular}s</p><p class="mt-1 text-xs text-slate-500">Necesitas dos ${singular}s con datos en esta temporada.</p></div>`;
   }
+
+  const compareLabel = mode === 'constructors' ? 'Escudería' : 'Piloto';
+  const comparePosition = mode === 'constructors'
+    ? `P${escapeHtml(a.position ?? '—')} · ${number(a.points, 1)} pts`
+    : `P${escapeHtml(a.positionText ?? a.position ?? '—')} · ${number(a.points, 1)} pts`;
+  const comparePositionB = mode === 'constructors'
+    ? `P${escapeHtml(b.position ?? '—')} · ${number(b.points, 1)} pts`
+    : `P${escapeHtml(b.positionText ?? b.position ?? '—')} · ${number(b.points, 1)} pts`;
+  const compareTeam = mode === 'constructors'
+    ? `${a.driverCount} piloto${a.driverCount !== 1 ? 's' : ''}`
+    : escapeHtml(a.teams?.join(' · ') || a.team || '—');
+  const compareTeamB = mode === 'constructors'
+    ? `${b.driverCount} piloto${b.driverCount !== 1 ? 's' : ''}`
+    : escapeHtml(b.teams?.join(' · ') || b.team || '—');
+  const compareCode = mode === 'constructors' ? '' : f1Code(a, 'f1-code-lg');
+  const compareCodeB = mode === 'constructors' ? '' : f1Code(b, 'f1-code-lg');
 
   return `
     <div class="f1-compare-head">
       <article class="f1-compare-driver">
-        ${teamBadge(a.team, 'team-badge-sm')}
-        ${f1Code(a, 'f1-code-lg')}
+        ${mode === 'constructors' ? teamBadge(a.name, 'team-badge-sm') : teamBadge(a.team, 'team-badge-sm')}
+        ${compareCode}
         <h3 class="f1-compare-name">${escapeHtml(a.name)}</h3>
-        <p class="f1-compare-team">${escapeHtml(a.teams?.join(' · ') || a.team || '—')}</p>
-        <span class="f1-compare-rank">P${escapeHtml(a.positionText ?? a.position ?? '—')} · ${number(a.points, 1)} pts</span>
+        <p class="f1-compare-team">${compareTeam}</p>
+        <span class="f1-compare-rank">${comparePosition}</span>
       </article>
       <div class="f1-compare-vs">VS</div>
       <article class="f1-compare-driver">
-        ${teamBadge(b.team, 'team-badge-sm')}
-        ${f1Code(b, 'f1-code-lg')}
+        ${mode === 'constructors' ? teamBadge(b.name, 'team-badge-sm') : teamBadge(b.team, 'team-badge-sm')}
+        ${compareCodeB}
         <h3 class="f1-compare-name">${escapeHtml(b.name)}</h3>
-        <p class="f1-compare-team">${escapeHtml(b.teams?.join(' · ') || b.team || '—')}</p>
-        <span class="f1-compare-rank">P${escapeHtml(b.positionText ?? b.position ?? '—')} · ${number(b.points, 1)} pts</span>
+        <p class="f1-compare-team">${compareTeamB}</p>
+        <span class="f1-compare-rank">${comparePositionB}</span>
       </article>
     </div>
     <div class="f1-compare-stats">
@@ -1931,43 +1989,86 @@ const renderF1Comparison = (data, aId, bId) => {
     <p class="mt-3 text-[10px] text-slate-600">Las barras comparan el valor mayor de cada fila. La media y el mejor resultado son referencias de contexto y no determinan el orden del campeonato.</p>`;
 };
 
+const f1CompareConstructorOptions = (data, selected) => {
+  const constructors = [...new Set((data.drivers ?? []).map((d) => d.team).filter(Boolean))];
+  return constructors
+    .map((name) => `<option value="${escapeHtml(name)}" ${name === selected ? 'selected' : ''}>${escapeHtml(name)}</option>`)
+    .join('');
+};
+
+const f1CompareDriverOptions = (data, selected) => {
+  const drivers = data.drivers ?? [];
+  return drivers
+    .map((driver) => `<option value="${escapeHtml(driver.driverId)}" ${driver.driverId === selected ? 'selected' : ''}>${escapeHtml(driver.name)} · ${escapeHtml(driver.team || driver.code)}</option>`)
+    .join('');
+};
+
 const renderF1Comparator = (data) => {
   const drivers = data.drivers ?? [];
   if (drivers.length < 2) {
     return `<section class="panel"><div class="empty-state"><p class="text-sm font-semibold text-slate-200">Comparador no disponible</p><p class="mt-1 text-xs text-slate-500">Esta temporada no tiene al menos dos pilotos con datos.</p></div></section>`;
   }
 
-  if (!f1CompareDriverData(data, state.f1Compare.a)) state.f1Compare.a = drivers[0].driverId;
-  if (!f1CompareDriverData(data, state.f1Compare.b) || state.f1Compare.b === state.f1Compare.a) {
-    state.f1Compare.b = drivers.find((driver) => driver.driverId !== state.f1Compare.a)?.driverId ?? drivers[1].driverId;
+  const mode = state.f1Compare.mode ?? 'drivers';
+
+  if (mode === 'drivers') {
+    if (!f1CompareDriverData(data, state.f1Compare.a)) state.f1Compare.a = drivers[0].driverId;
+    if (!f1CompareDriverData(data, state.f1Compare.b) || state.f1Compare.b === state.f1Compare.a) {
+      state.f1Compare.b = drivers.find((driver) => driver.driverId !== state.f1Compare.a)?.driverId ?? drivers[1].driverId;
+    }
+  } else {
+    const constructors = [...new Set(drivers.map((d) => d.team).filter(Boolean))];
+    if (!constructors.includes(state.f1Compare.a)) state.f1Compare.a = constructors[0];
+    if (!constructors.includes(state.f1Compare.b) || state.f1Compare.b === state.f1Compare.a) {
+      state.f1Compare.b = constructors.find((c) => c !== state.f1Compare.a) ?? constructors[1];
+    }
   }
 
-  const options = (selected) => drivers
-    .map((driver) => `<option value="${escapeHtml(driver.driverId)}" ${driver.driverId === selected ? 'selected' : ''}>${escapeHtml(driver.name)} · ${escapeHtml(driver.team || driver.code)}</option>`)
-    .join('');
+  const isConstructorMode = mode === 'constructors';
+  const title = isConstructorMode ? 'Comparador de escuderías' : 'Comparador de pilotos';
+  const subtitle = isConstructorMode
+    ? 'Compara dos escuderías de la misma temporada con métricas agregadas de sus pilotos.'
+    : 'Compara dos pilotos de la misma temporada con métricas normalizadas.';
 
   return `
     <div class="space-y-5">
       <section class="panel fade-up f1-compare-panel">
         <header class="panel-header flex-col gap-3 sm:flex-row sm:items-center">
           <div>
-            <p class="panel-title">Comparador de pilotos · ${escapeHtml(state.season)}</p>
-            <p class="panel-subtitle">Compara dos pilotos de la misma temporada con métricas normalizadas.</p>
+            <p class="panel-title">${title} · ${escapeHtml(state.season)}</p>
+            <p class="panel-subtitle">${subtitle}</p>
           </div>
-          <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] text-slate-400">Head-to-head</span>
+          <div class="f1-compare-mode-toggle">
+            <label class="f1-mode-option ${mode === 'drivers' ? 'is-active' : ''}">
+              <input type="radio" name="f1-compare-mode" value="drivers" ${mode === 'drivers' ? 'checked' : ''} data-f1-compare-mode>
+              <span>Pilotos</span>
+            </label>
+            <label class="f1-mode-option ${mode === 'constructors' ? 'is-active' : ''}">
+              <input type="radio" name="f1-compare-mode" value="constructors" ${mode === 'constructors' ? 'checked' : ''} data-f1-compare-mode>
+              <span>Escuderías</span>
+            </label>
+          </div>
         </header>
         <div class="f1-compare-selectors">
           <label class="f1-select-label">
-            <span>Piloto A</span>
-            <select class="season-select" data-f1-driver="a">${options(state.f1Compare.a)}</select>
+            <span>${isConstructorMode ? 'Escudería A' : 'Piloto A'}</span>
+            <select class="season-select" data-f1-compare-select="a">
+              ${isConstructorMode
+                ? f1CompareConstructorOptions(data, state.f1Compare.a)
+                : f1CompareDriverOptions(data, state.f1Compare.a)}
+            </select>
           </label>
           <span class="f1-compare-vs">VS</span>
           <label class="f1-select-label">
-            <span>Piloto B</span>
-            <select class="season-select" data-f1-driver="b">${options(state.f1Compare.b)}</select>
+            <span>${isConstructorMode ? 'Escudería B' : 'Piloto B'}</span>
+            <select class="season-select" data-f1-compare-select="b">
+              ${isConstructorMode
+                ? f1CompareConstructorOptions(data, state.f1Compare.b)
+                : f1CompareDriverOptions(data, state.f1Compare.b)}
+            </select>
           </label>
         </div>
-        <div id="f1-comparison" class="mt-5">${renderF1Comparison(data, state.f1Compare.a, state.f1Compare.b)}</div>
+        <div id="f1-comparison" class="mt-5">${renderF1Comparison(data, state.f1Compare.a, state.f1Compare.b, mode)}</div>
       </section>
       <section class="panel fade-up">
         <header class="panel-header">
@@ -2087,21 +2188,39 @@ const openF1RaceModal = (key) => {
 
 const updateF1Comparison = () => {
   if (state.sport !== 'f1' || !state.data) return;
-  const aSelect = document.querySelector('[data-f1-driver="a"]');
-  const bSelect = document.querySelector('[data-f1-driver="b"]');
+  const modeSelect = document.querySelector('input[name="f1-compare-mode"]:checked');
+  const mode = modeSelect ? modeSelect.value : 'drivers';
+  const modeChanged = mode !== state.f1Compare.mode;
+  state.f1Compare.mode = mode;
+
+  const panel = document.querySelector('.f1-compare-panel');
+  if (modeChanged && panel) {
+    panel.outerHTML = renderF1Comparator(state.data);
+    return;
+  }
+
+  const aSelect = document.querySelector('[data-f1-compare-select="a"]');
+  const bSelect = document.querySelector('[data-f1-compare-select="b"]');
   const target = document.querySelector('#f1-comparison');
   if (!aSelect || !bSelect || !target) return;
 
   let a = aSelect.value;
   let b = bSelect.value;
 
-  if (a === b) {
-    b = (state.data.drivers ?? []).find((driver) => driver.driverId !== a)?.driverId ?? b;
-    bSelect.value = b;
+  if (mode === 'drivers') {
+    const drivers = state.data.drivers ?? [];
+    if (a === b) {
+      b = drivers.find((driver) => driver.driverId !== a)?.driverId ?? b;
+    }
+  } else {
+    const constructors = [...new Set(drivers.map((d) => d.team).filter(Boolean))];
+    if (a === b) {
+      b = constructors.find((c) => c !== a) ?? b;
+    }
   }
 
-  state.f1Compare = { a, b };
-  target.innerHTML = renderF1Comparison(state.data, a, b);
+  state.f1Compare = { a, b, mode };
+  target.innerHTML = renderF1Comparison(state.data, a, b, mode);
 };
 
 /* ========================================================================== */
@@ -3392,7 +3511,12 @@ const bindEvents = () => {
   });
 
   document.addEventListener('change', (event) => {
-    if (!event.target.closest?.('[data-f1-driver]')) return;
+    if (
+      !event.target.closest?.('[data-f1-driver]') &&
+      !event.target.closest?.('[data-f1-compare-select]') &&
+      !event.target.closest?.('[data-f1-compare-mode]')
+    )
+      return;
     updateF1Comparison();
   });
 
