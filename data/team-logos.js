@@ -75,6 +75,9 @@ const teamBadgeFallbackSvg = (initialsValue, hue) => {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };
 
+const escapeHtml = (value) =>
+  String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 const escapeHtmlForSvg = (value) =>
   String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -243,17 +246,18 @@ const teamLogoMarkup = (name, logo, size = 'team-logo-xl') => {
   const resolved = logo || resolveTeamLogo(name);
   const initialsValue = escapeHtml(initials(name));
   const title = escapeHtml(name);
-  const fallback = teamBadgeFallbackSvg(initialsValue, teamHue(name));
 
   if (resolved) {
     const src = typeof resolved === 'string' ? resolved : resolved.src;
+    const badgeHue = teamHue(name);
+    const badgeBg = `hsl(${badgeHue},62%,42%)`;
     const attrs = typeof resolved === 'string'
       ? ` class="${size} team-logo" title="${title}"`
-      : ` class="${size} team-logo has-team-logo" data-logo-bg="${escapeHtml(resolved.bg)}" data-logo-kind="${escapeHtml(resolved.kind)}" title="${title}"`;
+      : ` class="${size} team-logo has-team-logo" data-logo-bg="${escapeHtml(resolved.bg)}" data-logo-kind="${escapeHtml(resolved.kind)}" title="${title}" style="background:${badgeBg}"`;
     return `
       <span${attrs}>
         <img src="${escapeHtml(src)}" alt="" loading="lazy" referrerpolicy="no-referrer"
-             onerror="this.parentElement.innerHTML='<span class=\\'team-logo-fallback\\' style=\\'background:${escapeHtml(`hsl(${teamHue(name)},62%,42%)`)};color:#fff;border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-center;width:100%;height:100%;font-family:monospace;font-size:10px;font-weight:700\\'>${initialsValue}</span>'">
+             onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
         <span class="team-logo-fallback" style="display:none">${initialsValue}</span>
       </span>
     `;
@@ -278,11 +282,11 @@ const teamBadge = (name, size = '') => {
   const bgColor = `hsl(${hue},62%,42%)`;
 
   if (logo) {
-    const attrs = ` class="team-badge has-team-logo${sizeClass}" data-logo-bg="${escapeHtml(logo.bg)}" data-logo-kind="${escapeHtml(logo.kind)}" title="${title}"`;
+    const attrs = ` class="team-badge has-team-logo${sizeClass}" data-logo-bg="${escapeHtml(logo.bg)}" data-logo-kind="${escapeHtml(logo.kind)}" title="${title}" style="background:${bgColor}"`;
     return `
       <span${attrs}>
         <img src="${escapeHtml(logo.src)}" alt="" loading="lazy" referrerpolicy="no-referrer"
-             onerror="this.parentElement.innerHTML='<span class=\\'team-badge-fallback\\' style=\\'background:${bgColor};color:#fff;border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:monospace;font-size:8px;font-weight:700\\'>${initialsValue}</span>'">
+             onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
         <span class="team-badge-initials" style="display:none">${initialsValue}</span>
       </span>
     `;
