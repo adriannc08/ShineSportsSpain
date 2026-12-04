@@ -1828,87 +1828,6 @@ const renderF1Standings = (data) => {
     </div>`;
 };
 
-const f1RaceFormField = (label, value, hint = '') => `
-  <div class="f1-form-field">
-    <label class="f1-form-label">${escapeHtml(label)}</label>
-    <div class="f1-form-value">${escapeHtml(value)}${hint ? `<span class="f1-form-hint"> · ${escapeHtml(hint)}</span>` : ''}</div>
-  </div>
-`;
-
-const f1RaceForm = (race) => {
-  const rows = f1SortResults(race.results);
-  const podium = rows.filter((row) => row.statusCode === 'FIN' && row.position > 0 && row.position <= 3);
-
-  return `
-    <div class="f1-race-form">
-      <div class="f1-form-grid">
-        ${f1RaceFormField('Ronda', number(race.round))}
-        ${f1RaceFormField('Gran Premio', race.name)}
-        ${f1RaceFormField('Circuito', race.circuit || '—')}
-        ${f1RaceFormField('País', race.country || '—')}
-        ${f1RaceFormField('Fecha', formatDate(race.date))}
-        ${f1RaceFormField('Ganador', race.winner ?? '—')}
-        ${f1RaceFormField('Vuelta rápida', race.fastestLap?.name ?? 'No registrada', race.fastestLap?.time)}
-        ${f1RaceFormField('Vueltas', number(race.laps))}
-        ${f1RaceFormField('Pilotos', number(race.results?.length ?? 0))}
-      </div>
-
-      <div class="f1-form-section">
-        <h3 class="f1-form-section-title">Podio</h3>
-        <div class="f1-podium-grid">
-          ${podium.map((row, i) => `
-            <div class="f1-podium-form-item">
-              <span class="f1-podium-form-place">${['🥇','🥈','🥉'][i] || row.position}</span>
-              <div class="f1-podium-form-driver">
-                ${f1Code(row)}
-                <div class="min-w-0">
-                  <p class="f1-podium-form-name">${escapeHtml(row.name)}</p>
-                  <p class="f1-podium-form-team">${escapeHtml(row.team || '—')}</p>
-                </div>
-                <span class="f1-podium-form-points">${number(row.points)} pts</span>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-
-      <div class="f1-form-section">
-        <h3 class="f1-form-section-title">Clasificación completa</h3>
-        <div class="table-scroll">
-          <table class="stats-table f1-result-table">
-            <thead>
-              <tr>
-                <th class="text-left">Pos</th>
-                <th class="text-left">Piloto</th>
-                <th class="text-left">Escudería</th>
-                <th>Grid</th>
-                <th>Vueltas</th>
-                <th class="text-left">Tiempo / Estado</th>
-                <th>Pts</th>
-                <th class="text-left">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.map((row) => `
-                <tr class="${row.statusCode === 'DNF' ? 'f1-row-dnf' : ''}">
-                  <td class="pos-cell"><span class="pos-badge">${escapeHtml(f1PositionLabel(row))}</span></td>
-                  <td class="text-left">${f1DriverCell(row)}</td>
-                  <td class="text-left"><div class="team-cell">${teamBadge(row.team, 'team-badge-sm')}<span class="team-name">${escapeHtml(row.team || '—')}</span></div></td>
-                  <td class="num-muted">${row.statusCode === 'DNS' ? '—' : row.grid === 0 ? 'PL' : number(row.grid)}</td>
-                  <td class="num-muted">${number(row.laps)}</td>
-                  <td class="text-left f1-time-cell" title="${escapeHtml(row.status ?? '')}">${escapeHtml(f1TimeLabel(row))}</td>
-                  <td class="num-strong">${number(row.points, Number(row.points) % 1 ? 1 : 0)}</td>
-                  <td class="text-left">${f1StatusBadge(row)}</td>
-                </tr>`
-              ).join('')}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  `;
-};
-
 const renderF1Results = (data) => {
   const meta = SPORTS.f1;
   const races = [...(data.races ?? [])].sort((a, b) => Number(a.round) - Number(b.round));
@@ -1933,29 +1852,11 @@ const renderF1Results = (data) => {
         <div class="mt-4">${f1LegendMarkup()}</div>
       </section>
 
-      <section class="panel fade-up">
-        <header class="panel-header">
-          <div>
-            <p class="panel-title">Seleccionar carrera</p>
-            <p class="panel-subtitle">Elige un Gran Premio para ver su clasificación completa</p>
-          </div>
-        </header>
-        <div class="mt-3 space-y-3">
-          <div>
-            <label for="f1-race-select" class="field-label">Gran Premio / Ronda</label>
-            <div class="select-wrap">
-              <select id="f1-race-select" name="race" class="field-select" data-f1-race-select required>
-                <option value="" selected disabled>Selecciona una carrera…</option>
-                ${races.map((race) => `<option value="${escapeHtml(race.id)}">${number(race.round)} · ${escapeHtml(race.name)}</option>`).join('')}
-              </select>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="select-chevron" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="f1-race-detail-container" class="panel fade-up" style="animation-delay:100ms">
-        ${races.length ? renderF1RaceForm(races[0]) : `<div class="empty-state"><span class="empty-state-icon">${icon('calendar', 'h-6 w-6')}</span><p class="mt-4 text-sm font-semibold text-slate-200">No hay carreras disponibles</p><p class="mt-1 text-xs text-slate-500">Prueba con otra temporada.</p></div>`}
-      </section>
+      ${
+        races.length
+          ? races.map((race) => f1RaceCard(race)).join('')
+          : `<section class="panel"><div class="empty-state"><span class="empty-state-icon">${icon('calendar', 'h-6 w-6')}</span><p class="mt-4 text-sm font-semibold text-slate-200">No hay carreras disponibles</p><p class="mt-1 text-xs text-slate-500">Prueba con otra temporada.</p></div></section>`
+      }
     </div>`;
 };
 
@@ -3624,15 +3525,6 @@ const bindEvents = () => {
   });
 
   document.addEventListener('change', (event) => {
-    const raceSelect = event.target.closest?.('[data-f1-race-select]');
-    if (raceSelect) {
-      const container = document.getElementById('f1-race-detail-container');
-      const race = (state.data?.races ?? []).find((r) => String(r.id) === String(raceSelect.value));
-      if (container && race) {
-        container.innerHTML = renderF1RaceForm(race);
-      }
-      return;
-    }
     if (
       !event.target.closest?.('[data-f1-driver]') &&
       !event.target.closest?.('[data-f1-compare-select]') &&
