@@ -910,8 +910,10 @@ export class SportsDataService {
 
     let dataset = null;
     let fallbackReason = null;
+    let remoteAttempted = false;
 
     if (this.config.remoteEnabled) {
+      remoteAttempted = true;
       try {
         const remote = await this.fetchRemote(sport, season);
         dataset = this.normalizeDataset(remote, local, sport, season);
@@ -937,7 +939,9 @@ export class SportsDataService {
       dataset = this.normalizeDataset(clone(local), local, sport, season);
       dataset.meta.source = 'local';
       dataset.meta.provider = local.meta.provider;
-      dataset.meta.fallbackReason = fallbackReason;
+      dataset.meta.fallbackReason = fallbackReason
+        ? `Respaldo local (${fallbackReason})`
+        : 'Respaldo local';
     }
 
     dataset.meta.fetchedAt = new Date().toISOString();
@@ -1020,8 +1024,10 @@ export class SportsDataService {
 
     let dataset = null;
     let fallbackReason = null;
+    let remoteAttempted = false;
 
     if (this.config.remoteEnabled) {
+      remoteAttempted = true;
       try {
         dataset = await this.fetchF1Remote(season);
         dataset.meta.source = 'api';
@@ -1053,6 +1059,10 @@ export class SportsDataService {
 
       dataset = normalizeLocalF1(local, season, 'local', fallbackReason);
       dataset.meta.provider = 'Jolpica F1 API · respaldo local';
+    }
+
+    if (remoteAttempted && fallbackReason && !dataset.meta.fallbackReason) {
+      dataset.meta.fallbackReason = fallbackReason;
     }
 
     dataset.meta.fetchedAt = new Date().toISOString();

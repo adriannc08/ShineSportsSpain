@@ -461,31 +461,45 @@ const resolveDataset = async (sport, season, forceRefresh = false) => {
     return { dataset: cached.dataset, cached: true };
   }
 
+  let remote = null;
+  let fallbackReason = null;
+  let remoteAttempted = false;
+
+  const hasFootballKey = sport === 'futbol' && Boolean(process.env.FOOTBALL_DATA_API_KEY);
+  const hasAcbUrl = sport === 'baloncesto' && Boolean(process.env.ACB_API_URL);
+  const hasAsobalUrl = sport === 'balonmano' && Boolean(process.env.ASOBAL_API_URL);
+
+  if (hasFootballKey || hasAcbUrl || hasAsobalUrl) {
+    remoteAttempted = true;
+    try {
+      remote =
+        sport === 'futbol'
+          ? await fetchFootballDataset(season)
+          : await fetchExternalLeagueDataset(sport, season);
+    } catch (error) {
+      fallbackReason = error instanceof Error ? error.message : 'Error de proveedor externo';
+    }
+  }
+
+  if (remote) {
+    memoryCache.set(key, { dataset: remote, savedAt: Date.now() });
+    return { dataset: remote, cached: false };
+  }
+
   const archive = await readArchiveDataset(sport, season);
   if (archive) {
     archive.meta = {
       ...archive.meta,
       source: 'archive',
-      provider: archive.meta.provider || 'Archivo histórico IberiaStats'
+      provider: archive.meta.provider || 'Archivo histórico IberiaStats',
+      fallbackReason: remoteAttempted ? fallbackReason : null
     };
 
     memoryCache.set(key, { dataset: archive, savedAt: Date.now() });
     return { dataset: archive, cached: false };
   }
 
-  let remote = null;
-  let fallbackReason = null;
-
-  try {
-    remote =
-      sport === 'futbol'
-        ? await fetchFootballDataset(season)
-        : await fetchExternalLeagueDataset(sport, season);
-  } catch (error) {
-    fallbackReason = error instanceof Error ? error.message : 'Error de proveedor externo';
-  }
-
-  const dataset = remote ?? localDataset(sport, season, fallbackReason);
+  const dataset = localDataset(sport, season, fallbackReason);
 
   if (!dataset) {
     throw new Error(`No existe dataset histórico, local ni remoto para ${sport} / ${season}`);
