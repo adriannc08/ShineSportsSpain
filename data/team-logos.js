@@ -86,26 +86,48 @@ const CLUB_FILES = {
   'fc-barcelona': 'assets/logos/football/fc-barcelona.png',
   'real-madrid': 'assets/logos/football/real-madrid.png',
   'atletico-madrid': 'assets/logos/football/atletico-madrid.png',
+  'atletico-de-madrid': 'assets/logos/football/atletico-madrid.png',
   'real-sociedad': 'assets/logos/football/real-sociedad.png',
   'villarreal': 'assets/logos/football/villarreal.png',
+  'villarreal-cf': 'assets/logos/football/villarreal.png',
   'real-betis': 'assets/logos/football/real-betis.png',
   'osasuna': 'assets/logos/football/osasuna.png',
+  'ca-osasuna': 'assets/logos/football/osasuna.png',
   'athletic-club': 'assets/logos/football/athletic-club.png',
   'mallorca': 'assets/logos/football/mallorca.png',
+  'rcd-mallorca': 'assets/logos/football/mallorca.png',
   'girona': 'assets/logos/football/girona.png',
+  'girona-fc': 'assets/logos/football/girona.png',
   'rayo-vallecano': 'assets/logos/football/rayo-vallecano.png',
   'sevilla': 'assets/logos/football/sevilla.png',
+  'sevilla-fc': 'assets/logos/football/sevilla.png',
   'celta-vigo': 'assets/logos/football/celta-vigo.png',
+  'celta-de-vigo': 'assets/logos/football/celta-vigo.png',
   'valencia': 'assets/logos/football/valencia.png',
+  'valencia-cf': 'assets/logos/football/valencia.png',
   'getafe': 'assets/logos/football/getafe.png',
+  'getafe-cf': 'assets/logos/football/getafe.png',
   'almeria': 'assets/logos/football/almeria.png',
+  'ud-almeria': 'assets/logos/football/almeria.png',
   'cadiz': 'assets/logos/football/cadiz.png',
+  'cadiz-cf': 'assets/logos/football/cadiz.png',
   'valladolid': 'assets/logos/football/valladolid.png',
+  'real-valladolid': 'assets/logos/football/valladolid.png',
   'espanyol': 'assets/logos/football/espanyol.png',
+  'rcd-espanyol': 'assets/logos/football/espanyol.png',
   'elche': 'assets/logos/football/elche.png',
+  'elche-cf': 'assets/logos/football/elche.png',
   'alaves': 'assets/logos/football/alaves.png',
+  'deportivo-alaves': 'assets/logos/football/alaves.png',
   'las-palmas': 'assets/logos/football/las-palmas.png',
+  'ud-las-palmas': 'assets/logos/football/las-palmas.png',
   'granada': 'assets/logos/football/granada.png',
+  'granada-cf': 'assets/logos/football/granada.png',
+  'leganes': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/CD_Legan%C3%A9s_logo.svg/330px-CD_Legan%C3%A9s_logo.svg.png',
+  'cd-leganes': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/CD_Legan%C3%A9s_logo.svg/330px-CD_Legan%C3%A9s_logo.svg.png',
+  'levante': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Levante_UD_logo.svg/330px-Levante_UD_logo.svg.png',
+  'levante-ud': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Levante_UD_logo.svg/330px-Levante_UD_logo.svg.png',
+  'real-oviedo': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Real_Oviedo_logo.svg/330px-Real_Oviedo_logo.svg.png',
 
   // Baloncesto (Liga ACB) — escudos oficiales locales
   'baskonia': 'assets/logos/basketball/baskonia.png',
@@ -113,25 +135,39 @@ const CLUB_FILES = {
   'basquet-girona': 'assets/logos/basketball/basquet-girona.png',
   'casademont-zaragoza': 'assets/logos/basketball/casademont-zaragoza.png',
   'gran-canaria': 'assets/logos/basketball/gran-canaria.png',
+  'dreamland-gran-canaria': 'assets/logos/basketball/gran-canaria.png',
   'joventut-badalona': 'assets/logos/basketball/joventut-badalona.png',
+  'asisa-joventut': 'assets/logos/basketball/joventut-badalona.png',
+  'barça': 'assets/logos/football/fc-barcelona.png',
+  'barca': 'assets/logos/football/fc-barcelona.png',
+  'barça-handball': 'assets/logos/football/fc-barcelona.png',
+  'fc-barcelona-basketball': 'assets/logos/football/fc-barcelona.png',
   'lenovo-tenerife': 'assets/logos/basketball/lenovo-tenerife.png',
+  'la-laguna-tenerife': 'assets/logos/basketball/lenovo-tenerife.png',
   'monbus-obradoiro': 'assets/logos/basketball/monbus-obradoiro.png',
   'morabanc-andorra': 'assets/logos/basketball/morabanc-andorra.png',
   'real-betis-baloncesto': 'assets/logos/basketball/real-betis-baloncesto.png',
+  'coosur-real-betis': 'assets/logos/basketball/real-betis-baloncesto.png',
   'rio-breogan': 'assets/logos/basketball/rio-breogan.png',
   'surne-bilbao-basket': 'assets/logos/basketball/surne-bilbao-basket.png',
+  'surne-bilbao': 'assets/logos/basketball/surne-bilbao-basket.png',
   'ucam-murcia': 'assets/logos/basketball/ucam-murcia.png',
   'unicaja': 'assets/logos/basketball/unicaja.png',
   'valencia-basket': 'assets/logos/basketball/valencia-basket.png',
   'coviran-granada': 'assets/logos/basketball/coviran-granada.png',
   'fuenlabrada': 'assets/logos/basketball/fuenlabrada.png',
   'zunder-palencia': 'assets/logos/basketball/zunder-palencia.png',
+  'leyma-coruna': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Leyma_Coru%C3%B1a_basketball_logo.svg/330px-Leyma_Coru%C3%B1a_basketball_logo.svg.png',
+  'hiopos-lleda': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Hiopos_Lleida_logo.svg/330px-Hiopos_Lleida_logo.svg.png',
+  'recoletas-salud-san-pablo-burgos': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/San_Pablo_Burgos_logo.svg/330px-San_Pablo_Burgos_logo.svg.png',
 
   // Balonmano (Liga ASOBAL) — escudos oficiales locales
   'fraikin-bm-granollers': 'assets/logos/handball/fraikin-bm-granollers.svg',
+  'bm-granollers': 'assets/logos/handball/fraikin-bm-granollers.svg',
   'bidasoa-irun': 'assets/logos/handball/bidasoa-irun.svg',
   'bm-benidorm': 'assets/logos/handball/bm-benidorm.png',
   'logrono-la-rioja': 'assets/logos/handball/logrono-la-rioja.svg',
+  'bm-logrono': 'assets/logos/handball/logrono-la-rioja.svg',
   'ademar-leon': 'assets/logos/handball/ademar-leon.svg',
   'bm-cuenca': 'assets/logos/handball/bm-cuenca.svg',
   'helvetia-anaitasuna': 'assets/logos/handball/helvetia-anaitasuna.svg',
@@ -139,11 +175,17 @@ const CLUB_FILES = {
   'frigorificos-morrazo': 'assets/logos/handball/frigorificos-morrazo.svg',
   'angel-ximenez-puente-genil': 'assets/logos/handball/angel-ximenez-puente-genil.svg',
   'bathco-torrelavega': 'assets/logos/handball/bathco-torrelavega.svg',
+  'torrelavega': 'assets/logos/handball/bathco-torrelavega.svg',
   'nava': 'assets/logos/handball/nava.svg',
   'atletico-valladolid': 'assets/logos/handball/atletico-valladolid.svg',
   'cangas': 'assets/logos/handball/cangas.svg',
   'sinfin': 'assets/logos/handball/sinfin.png',
   'guadalajara': 'assets/logos/handball/guadalajara.png',
+  'barça-handball': 'assets/logos/football/fc-barcelona.png',
+  'bm-caserio-de-ciudad-real': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/BM_Ciudad_Real_logo.svg/330px-BM_Ciudad_Real_logo.svg.png',
+  'eon-horneo-alicante': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Ademar_Le%C3%B3n_logo.svg/330px-Ademar_Le%C3%B3n_logo.svg.png',
+  'liberbank-cuenca': 'assets/logos/handball/bm-cuenca.svg',
+  'villa-de-aranda': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/BM_Villa_de_Aranda_logo.svg/330px-BM_Villa_de_Aranda_logo.svg.png',
 
   // Fórmula 1 — escuderías actuales y históricas (logos locales prioritarios)
   'mclaren': 'assets/logos/f1/mclaren.webp',
@@ -247,6 +289,26 @@ const TEAM_LOGO_BG_COLORS = {
   'alaves': '#004b9d',
   'las-palmas': '#0066cc',
   'granada': '#e60012',
+  'atletico-de-madrid': '#ee3034',
+  'villarreal-cf': '#ffd423',
+  'ca-osasuna': '#e60012',
+  'rcd-mallorca': '#0066cc',
+  'girona-fc': '#e11b24',
+  'sevilla-fc': '#e70614',
+  'celta-de-vigo': '#1c5bb8',
+  'valencia-cf': '#e70614',
+  'getafe-cf': '#1e4e8a',
+  'ud-almeria': '#004225',
+  'cadiz-cf': '#0fb37d',
+  'real-valladolid': '#800000',
+  'rcd-espanyol': '#0033a0',
+  'elche-cf': '#0072ce',
+  'deportivo-alaves': '#004b9d',
+  'ud-las-palmas': '#0066cc',
+  'granada-cf': '#e60012',
+  'cd-leganes': '#c60c31',
+  'levante-ud': '#fc7431',
+  'real-oviedo': '#0033a0',
 
   // Baloncesto (Liga ACB)
   'baskonia': '#0077c2',
@@ -267,6 +329,17 @@ const TEAM_LOGO_BG_COLORS = {
   'coviran-granada': '#e60012',
   'fuenlabrada': '#0077c2',
   'zunder-palencia': '#ffd400',
+  'dreamland-gran-canaria': '#0077c2',
+  'asisa-joventut': '#007d4c',
+  'barça': '#a50044',
+  'barca': '#a50044',
+  'fc-barcelona-basketball': '#a50044',
+  'la-laguna-tenerife': '#e9cd5f',
+  'coosur-real-betis': '#007142',
+  'surne-bilbao': '#ffd400',
+  'leyma-coruna': '#1e4e8a',
+  'hiopos-lleda': '#e11b24',
+  'recoletas-salud-san-pablo-burgos': '#e60012',
 
   // Balonmano (Liga ASOBAL)
   'fraikin-bm-granollers': '#e60012',
@@ -285,6 +358,14 @@ const TEAM_LOGO_BG_COLORS = {
   'cangas': '#e60012',
   'sinfin': '#e60012',
   'guadalajara': '#e60012',
+  'barça-handball': '#a50044',
+  'bm-granollers': '#e60012',
+  'bm-logrono': '#e60012',
+  'torrelavega': '#e60012',
+  'bm-caserio-de-ciudad-real': '#e60012',
+  'eon-horneo-alicante': '#e60012',
+  'liberbank-cuenca': '#e60012',
+  'villa-de-aranda': '#e60012',
 
   // Fórmula 1
   'mclaren': '#ff8700',
@@ -327,6 +408,28 @@ const TEAM_LOGO_BG_COLORS = {
   'honda': '#ff0000'
 };
 
+const STOP_WORDS = new Set([
+  'fc', 'cf', 'sad', 'cd', 'ud', 'b', 'real', 'club', 'de', 'del', 'la', 'el', 'los', 'las',
+  'baloncesto', 'basket', 'balonmano', 'bàsquet', 'union', 'unión', 'atletico', 'athletic',
+  'bm', 'cb', 'rcd', 'sd', 'deportivo', 'sociedad', 'betis', 'villarreal', 'valencia',
+  'granada', 'almeria', 'cadiz', 'valladolid', 'espanyol', 'elche', 'alaves', 'palmas',
+  'asisa', 'dreamland', 'coosur', 'coviran', 'recoletas', 'salud', 'san', 'pablo', 'burgos',
+  'barça', 'barca', 'fraikin', 'bathco', 'eon', 'horneo', 'liberbank', 'caserio', 'ciudad',
+  'villa', 'aranda', 'alicante', 'nava', 'cangas', 'sinfin', 'guadalajara', 'benidorm',
+  'granollers', 'bidasoa', 'irun', 'logrono', 'rioja', 'cuenca', 'anaitasuna', 'huesca',
+  'morrazo', 'ximenez', 'puente', 'genil', 'ademar', 'leon', 'ademar-leon'
+]);
+
+const coreTokens = (name) => {
+  const text = String(name ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ');
+  return text.split(/\s+/)
+    .filter((w) => w.length > 0 && !STOP_WORDS.has(w));
+};
+
 const resolveTeamLogo = (name) => {
   const key = normalize(name);
   const alias = F1_ALIASES[key];
@@ -342,10 +445,24 @@ const resolveTeamLogo = (name) => {
     };
   }
 
+  // Intento 1: startsWith con claves existentes
   let base = Object.keys(CLUB_FILES).find((candidate) => canonical === candidate || canonical.startsWith(`${candidate}-`));
   if (!base) {
+    // Intento 2: buscar por parte separada por '-'
     const part = canonical.split('-').find((p) => CLUB_FILES[p]);
     if (part) base = part;
+  }
+  if (!base) {
+    // Intento 3: eliminar palabras vacías y buscar el núcleo restante
+    const cores = coreTokens(name);
+    for (const core of cores) {
+      if (CLUB_FILES[core]) {
+        base = core;
+        break;
+      }
+      const found = Object.keys(CLUB_FILES).find((candidate) => candidate.includes(core) || core.includes(candidate));
+      if (found) { base = found; break; }
+    }
   }
   if (base) {
     const entry = CLUB_LOGOS.get(base);
